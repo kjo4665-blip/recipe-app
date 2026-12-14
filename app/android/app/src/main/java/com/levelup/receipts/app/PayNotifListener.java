@@ -18,6 +18,6 @@ public class PayNotifListener extends NotificationListenerService {
         CharSequence big = x.getCharSequence(Notification.EXTRA_BIG_TEXT);
         CharSequence text = big != null ? big : x.getCharSequence(Notification.EXTRA_TEXT);
         if (text == null) return;
-        PayCenter.handle(getApplicationContext(), (title == null ? "" : title + " ") + text, "notif");
+        PayCenter.handle(getApplicationContext(), (title == null ? "" : title + " ") + text, "notif", sbn.getPackageName());
     }
 }

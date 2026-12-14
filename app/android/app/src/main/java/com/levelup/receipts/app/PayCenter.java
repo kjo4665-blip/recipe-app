@@ -32,11 +32,13 @@ public final class PayCenter {
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE); }
 
-    static synchronized void handle(Context ctx, String text, String source) {
+    static synchronized void handle(Context ctx, String text, String source) { handle(ctx, text, source, ""); }
+
+    static synchronized void handle(Context ctx, String text, String source, String pkg) {
         SharedPreferences p = prefs(ctx);
         if ("sms".equals(source) && !p.getBoolean("sms_on", false)) return;
         if ("notif".equals(source) && !p.getBoolean("notif_on", false)) return;
-        PayParser.Info i = PayParser.parse(text);
+        PayParser.Info i = PayParser.parse(text, java.util.Calendar.getInstance(), pkg);
         if (i == null) return;
         String cardKey = (i.company + " " + i.card).trim();
         if (!i.card.isEmpty() && p.getStringSet("ignored", new HashSet<>()).contains(cardKey)) return;
@@ -147,11 +149,13 @@ public final class PayCenter {
         int nid = id.hashCode();
         String won = NumberFormat.getNumberInstance(Locale.KOREA).format(o.optLong("amount")) + "원";
         String place = o.optString("place");
-        boolean cancel = "cancel".equals(o.optString("kind"));
-        String title = (cancel ? "결제 취소 · " : "") + (place.isEmpty() ? "카드 결제" : place) + " " + won;
+        String kind = o.optString("kind");
+        boolean cancel = "cancel".equals(kind), dep = "deposit".equals(kind), wd = "withdraw".equals(kind), bank = dep || wd;
+        String title = bank ? (dep ? "입금 +" : "출금 −") + won + (place.isEmpty() ? "" : " · " + place)
+                            : (cancel ? "결제 취소 · " : "") + (place.isEmpty() ? "카드 결제" : place) + " " + won;
         String card = (o.optString("company") + " " + o.optString("card")).trim();
         String when = o.optString("date").length() >= 10 ? o.optString("date").substring(5).replace('-', '/') + " " + o.optString("time") : "";
-        String body = (cancel ? "가계부에서 찾아 정리할까요?" : "가계부에 추가할까요?") + "  " + card + (when.isEmpty() ? "" : " · " + when);
+        String body = (bank ? "통장 내역에 추가할까요?" : cancel ? "가계부에서 찾아 정리할까요?" : "가계부에 추가할까요?") + "  " + card + (when.isEmpty() ? "" : " · " + when);
 
         int fl = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
         Intent open = new Intent(ctx, MainActivity.class).putExtra(EXTRA_ID, id).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
@@ -169,7 +173,7 @@ public final class PayCenter {
             .setAutoCancel(true)
             .addAction(0, cancel ? "열기" : "추가", piOpen)
             .addAction(0, "무시", piIgnore);
-        if (!card.isEmpty() && !o.optString("card").isEmpty()) b.addAction(0, "이 카드는 묻지 않기", piMute);
+        if (!card.isEmpty() && !o.optString("card").isEmpty()) b.addAction(0, bank ? "이 계좌는 묻지 않기" : "이 카드는 묻지 않기", piMute);
         try { NotificationManagerCompat.from(ctx).notify(nid, b.build()); } catch (SecurityException ignored) { }
     }
 }

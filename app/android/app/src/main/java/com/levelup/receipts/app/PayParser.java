@@ -7,7 +7,7 @@ import java.util.regex.Pattern;
 /** 카드 결제 문자·알림 글에서 금액·날짜·가게·카드 끝4자리를 뽑는다. 이름·누적금액은 버린다. */
 public final class PayParser {
     public static final class Info {
-        public String kind = "approve"; // approve | cancel
+        public String kind = "approve"; // approve | cancel | deposit | withdraw
         public String company = "";     // 신한, KB ...
         public String card = "";        // 끝 4자리
         public long amount;
@@ -30,6 +30,14 @@ public final class PayParser {
     // 결제 알림 앱: 33,320원 결제 우리카드 | JB㈜(일시불)  (날짜가 없어 받은 시각을 쓴다)
     private static final Pattern WALLET = Pattern.compile(
         "([\\d,]+)원\\s*(결제\\s*취소|결제|취소)\\s+(\\S*?)카드\\s*\\|\\s*(.+?)\\s*(?:\\((일시불|\\d+개월)\\))?\\s*$");
+    // 은행 입출금 알림
+    // KB: 김*환(레벨업PC 님 12/14 23:22 387201-**-***460 오거닉스타워 스마트폰출금 3,114,690 잔액88,949
+    private static final Pattern BANK_KB = Pattern.compile(
+        "(\\d{1,2})/(\\d{1,2})\\s+(\\d{1,2}):(\\d{2})\\s+([\\d*]{2,}(?:-[\\d*]+)+)\\s+(.*?)\\s*(\\S*(?:입금|출금))\\s+([\\d,]+)\\s*원?\\s*잔액");
+    // 농협: 농협 입금4,000원 11/29 16:32 302-****-8908-71 최아영 잔액...
+    private static final Pattern BANK_NH = Pattern.compile(
+        "(입금|출금)\\s*([\\d,]+)원\\s*(\\d{1,2})/(\\d{1,2})\\s+(\\d{1,2}):(\\d{2})\\s+([\\d*]{2,}(?:-[\\d*]+)+)\\s+(.*?)\\s*잔액");
+    private static final String[] BANKS = {"KB국민","국민","농협","NH","신한","우리","하나","기업","IBK","카카오뱅크","토스뱅크","케이뱅크","SC제일","씨티","새마을","신협","우체국","수협","부산","대구","경남","광주","전북"};
     private static final Pattern GENERIC_AMT = Pattern.compile("([\\d]{1,3}(?:,\\d{3})+|\\d{3,})원");
     private static final Pattern GENERIC_DT = Pattern.compile("(\\d{1,2})/(\\d{1,2})\\s+(\\d{1,2}):(\\d{2})");
     private static final Pattern GENERIC_CARD = Pattern.compile("(?:\\((\\d{4})\\)|(?:신용|체크)\\s*(\\d{4}))");
@@ -37,9 +45,10 @@ public final class PayParser {
 
     private PayParser() {}
 
-    public static Info parse(String raw) { return parse(raw, Calendar.getInstance()); }
+    public static Info parse(String raw) { return parse(raw, Calendar.getInstance(), ""); }
+    public static Info parse(String raw, Calendar now) { return parse(raw, now, ""); }
 
-    public static Info parse(String raw, Calendar now) {
+    public static Info parse(String raw, Calendar now, String pkg) {
         if (raw == null) return null;
         String t = raw.replace("[Web발신]", " ").replaceAll("\\s+", " ").trim();
         if (t.isEmpty() || t.contains("거절")) return null;
@@ -90,6 +99,31 @@ public final class PayParser {
             i.noDate = true;
             return ok(i);
         }
+        // 은행 입출금 (카드 승인 형식이 아닐 때만)
+        if (t.contains("잔액") && (t.contains("입금") || t.contains("출금"))) {
+            m = BANK_KB.matcher(t);
+            if (m.find()) {
+                Info i = new Info();
+                i.date = date(now, m.group(1), m.group(2)); i.time = time(m.group(3), m.group(4));
+                i.card = m.group(5); i.place = m.group(6).replaceAll("^.*님\\s*", "").trim();
+                i.kind = m.group(7).contains("입금") ? "deposit" : "withdraw";
+                String how = m.group(7).replace("입금", "").replace("출금", "");
+                i.install = how;   // 스마트폰/전자금융 등 (메모용)
+                i.amount = num(m.group(8));
+                i.company = bank(t, pkg);
+                return ok(i);
+            }
+            m = BANK_NH.matcher(t);
+            if (m.find()) {
+                Info i = new Info();
+                i.kind = "입금".equals(m.group(1)) ? "deposit" : "withdraw";
+                i.amount = num(m.group(2));
+                i.date = date(now, m.group(3), m.group(4)); i.time = time(m.group(5), m.group(6));
+                i.card = m.group(7); i.place = m.group(8).trim();
+                i.company = bank(t, pkg);
+                return ok(i);
+            }
+        }
         // 그 밖의 카드사: 승인/취소 + 금액 + 날짜가 모두 있을 때만
         boolean approve = t.contains("승인"), cancel = t.contains("취소");
         if (!(approve || cancel) || !(t.contains("카드") || t.contains("Pay") || t.contains("페이"))) return null;
@@ -103,6 +137,20 @@ public final class PayParser {
         if (c.find()) i.card = c.group(1) != null ? c.group(1) : c.group(2);
         for (String co : COMPANIES) if (t.contains(co)) { i.company = co.equals("국민") ? "KB" : co; break; }
         return ok(i);
+    }
+
+    private static String bank(String t, String pkg) {
+        for (String b : BANKS) if (t.contains(b)) return b.equals("국민") || b.equals("KB국민") ? "KB" : (b.equals("NH") ? "농협" : b);
+        String p = pkg == null ? "" : pkg.toLowerCase();
+        if (p.contains("kbstar") || p.contains("kbank.kb")) return "KB";
+        if (p.contains("nonghyup") || p.contains("nh.")) return "농협";
+        if (p.contains("shinhan")) return "신한";
+        if (p.contains("woori")) return "우리";
+        if (p.contains("hana")) return "하나";
+        if (p.contains("ibk")) return "기업";
+        if (p.contains("kakaobank")) return "카카오뱅크";
+        if (p.contains("toss")) return "토스뱅크";
+        return "";
     }
 
     private static String co(String t, String def) {
