@@ -38,6 +38,9 @@ public final class PayParser {
     private static final Pattern BANK_NH = Pattern.compile(
         "(입금|출금)\\s*([\\d,]+)원\\s*(\\d{1,2})/(\\d{1,2})\\s+(\\d{1,2}):(\\d{2})\\s+([\\d*]{2,}(?:-[\\d*]+)+)\\s+(.*?)\\s*잔액");
     private static final String[] BANKS = {"KB국민","국민","농협","NH","신한","우리","하나","기업","IBK","카카오뱅크","토스뱅크","케이뱅크","SC제일","씨티","새마을","신협","우체국","수협","부산","대구","경남","광주","전북"};
+    // 삼성 월렛(삼성페이): ₩367,160 결제 완료 코스트코코리아
+    private static final Pattern SWALLET = Pattern.compile(
+        "₩\\s*([\\d,]+)\\s*(결제\\s*완료|결제\\s*취소|결제|취소|환불)\\s*(.*)$");
     private static final Pattern GENERIC_AMT = Pattern.compile("([\\d]{1,3}(?:,\\d{3})+|\\d{3,})원");
     private static final Pattern GENERIC_DT = Pattern.compile("(\\d{1,2})/(\\d{1,2})\\s+(\\d{1,2}):(\\d{2})");
     private static final Pattern GENERIC_CARD = Pattern.compile("(?:\\((\\d{4})\\)|(?:신용|체크)\\s*(\\d{4}))");
@@ -94,6 +97,19 @@ public final class PayParser {
             i.place = m.group(4).trim();
             String ins = m.group(5) == null ? "" : m.group(5);
             i.install = ins.equals("일시불") ? "" : ins;
+            i.date = String.format("%04d-%02d-%02d", now.get(Calendar.YEAR), now.get(Calendar.MONTH) + 1, now.get(Calendar.DAY_OF_MONTH));
+            i.time = String.format("%02d:%02d", now.get(Calendar.HOUR_OF_DAY), now.get(Calendar.MINUTE));
+            i.noDate = true;
+            return ok(i);
+        }
+        m = SWALLET.matcher(t);
+        if (m.find() && !t.contains("잔액")) {
+            Info i = new Info();
+            i.amount = num(m.group(1));
+            i.kind = (m.group(2).contains("취소") || m.group(2).contains("환불")) ? "cancel" : "approve";
+            String rest = m.group(3).trim();
+            i.place = rest.replaceAll("\\s*\\((일시불|\\d+개월)\\)\\s*$", "").trim();
+            for (String c : COMPANIES) if (rest.contains(c + "카드")) { i.company = c.equals("국민") ? "KB" : c; i.place = i.place.replace(c + "카드", "").replaceAll("^[\\s|·]+", "").trim(); break; }
             i.date = String.format("%04d-%02d-%02d", now.get(Calendar.YEAR), now.get(Calendar.MONTH) + 1, now.get(Calendar.DAY_OF_MONTH));
             i.time = String.format("%02d:%02d", now.get(Calendar.HOUR_OF_DAY), now.get(Calendar.MINUTE));
             i.noDate = true;
