@@ -1279,6 +1279,29 @@ async function startScan(){
     if(/cancel/i.test(msg))return;
     var detail=String((err&&err.message)||msg||'').slice(0,80);S.err='스캐너를 열 수 없었어요: '+detail;render();toast('스캐너 오류: '+detail);setTimeout(function(){$('#f-cam').click()},1200)}}
 try{S.tab=localStorage.getItem('receipt-app.tab')==='bank'?'bank':'spend'}catch(x){}
+/* 새 버전 자동 반영: 앱을 다시 볼 때 서버의 최신 화면과 지금 화면 코드가 다르면 새로고침 */
+var upChecking=false,upLast=0;
+function myScript(){var s=[].slice.call(document.scripts).filter(function(x){return !x.src&&x.textContent.indexOf('var SB_URL')>=0})[0];return s?s.textContent:''}
+function hashStr(t){var x=0;for(var i=0;i<t.length;i++){x=(x*31+t.charCodeAt(i))|0}return x+':'+t.length}
+var MYHASH=null;
+async function checkUpdate(force){
+  if(upChecking)return;var now=Date.now();if(!force&&now-upLast<60000)return;upLast=now;upChecking=true;
+  try{
+    if(MYHASH===null)MYHASH=hashStr(myScript());
+    var t=await fetch('/?v='+now,{cache:'no-store'}).then(function(r){return r.ok?r.text():''});
+    if(!t)return;
+    var d=new DOMParser().parseFromString(t,'text/html');
+    var s=[].slice.call(d.scripts).filter(function(x){return !x.src&&x.textContent.indexOf('var SB_URL')>=0})[0];
+    if(!s)return;
+    if(hashStr(s.textContent)!==MYHASH){
+      var busy=S.view==='confirm'||S.view==='busy'||(S.dlg&&S.dlg.type!=='help');
+      if(busy){S.updateReady=true;return}
+      try{var lr=Number(sessionStorage.getItem('receipt-app.reloadAt')||0);if(now-lr<120000)return;sessionStorage.setItem('receipt-app.reloadAt',String(now))}catch(x){}
+      location.replace(location.pathname+'?u='+now)}
+  }catch(x){}finally{upChecking=false}}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')checkUpdate()});
+setTimeout(function(){checkUpdate(true)},3000);
+setInterval(function(){if(document.visibilityState==='visible')checkUpdate()},30*60*1000);
 var payP=null;
 function payCall(m,o){return capCall('Pay',m,o)}
 function payStore(){var v=null;try{v=localStorage.getItem('receipt-app.paystore')}catch(e){}
