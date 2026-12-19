@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>오늘얼마</title>
-<meta name="theme-color" content="#FFF4D6">
-<script>(function(){var t="bang";try{t=localStorage.getItem("receipt-app.theme")||"bang"}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
+<meta name="theme-color" content="#FCCE2B">
+<script>(function(){var t="kt";try{t=localStorage.getItem("receipt-app.theme")||"kt"}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -248,6 +248,95 @@ textarea{width:100%;height:140px;border-radius:10px;border:1px solid var(--line)
 [data-theme="mint"] .btn{border:0;background:#F3FCF9}
 [data-theme="mint"] .btn.primary{background:linear-gradient(135deg,#20C997,#0CA678);box-shadow:0 8px 18px rgba(18,184,134,.3)}
 [data-theme="mint"] .title,[data-theme="mint"] .sec h2,[data-theme="mint"] .hmlabel,[data-theme="mint"] .modal h2{font-size:1.75em;line-height:1}
+/* 노랑 카드: 흰 카드 + 큰 숫자 + 앱 아이콘 노랑 (노랑은 요약·선택·주요 버튼에만) */
+:root[data-theme="card"]{--bg:#F4F5F7;--surface:#FFFFFF;--sunk:#EEF0F3;--line:#E9ECEF;--ink:#222222;--sub:#6B7684;--accent:#FCCE2B;--accent-ink:#222222;--accent-soft:#FFF6D2;
+  --warn:#B35400;--warn-soft:#FFF0DC;--ok:#2B8A3E;--ok-soft:#E3F6E7;--tf:var(--sans);--tw:800;--nf:var(--sans);--r:22px;--r2:14px;color-scheme:light}
+[data-theme="card"] .slip{background:var(--accent);color:#222;border:0;border-radius:var(--r);box-shadow:none;margin-bottom:4px;padding:20px 22px}
+[data-theme="card"] .slip::after{display:none}
+[data-theme="card"] .slip .lbl{color:rgba(34,34,34,.72);letter-spacing:0;font-size:14px;font-weight:700}
+[data-theme="card"] .slip .big{font-size:44px;font-weight:800;letter-spacing:-1.5px}
+[data-theme="card"] .slip .meta{border-top:1px solid rgba(0,0,0,.12);color:#222;font-weight:700}
+[data-theme="card"] .bars span{background:rgba(255,255,255,.55)}
+[data-theme="card"] .bars span.on{background:rgba(34,34,34,.3)}
+[data-theme="card"] .bars span.today{background:#222}
+[data-theme="card"] .list,[data-theme="card"] .form,[data-theme="card"] .empty,[data-theme="card"] .mcard,[data-theme="card"] .hcard,[data-theme="card"] .hcats{border:0;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+[data-theme="card"] .btn{border:0;box-shadow:0 2px 12px rgba(0,0,0,.04);font-weight:800}
+[data-theme="card"] .btn.primary{background:var(--accent);color:#222;box-shadow:0 8px 20px rgba(252,206,43,.45)}
+[data-theme="card"] .storebtn,[data-theme="card"] .iconbtn,[data-theme="card"] .pill{border:0;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+[data-theme="card"] .dock{background:#fff;border-top:0;border-radius:24px 24px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.05)}
+[data-theme="card"] .navbar .nav{background:transparent;border:0;box-shadow:none;color:#9AA3AE;font-weight:700}
+[data-theme="card"] .navbar .nav:active{transform:none}
+[data-theme="card"] .navbar .nav.on{background:var(--accent);color:#222}
+[data-theme="card"] .link,[data-theme="card"] .by,[data-theme="card"] .sopt .tick,[data-theme="card"] .hcats .more,[data-theme="card"] .paybanner span:last-child,[data-theme="card"] .tname span[style]{color:#8A6A00!important}
+[data-theme="card"] #undobar button{color:#222}
+[data-theme="card"] .hsum .hcard:first-child{background:var(--accent);color:#222}
+[data-theme="card"] .hsum .hcard:first-child .lbl,[data-theme="card"] .hsum .hcard:first-child .s{color:rgba(34,34,34,.72)}
+[data-theme="card"] .hcard .v{font-size:26px;letter-spacing:-.8px}
+.sheet{display:contents}
+/* 국민×토스: 노랑 상단 + 하얀 시트 + 진회색 버튼 (홈·내역·통계·설정). 다른 화면은 흰 카드 */
+:root[data-theme="kt"]{--bg:#F4F5F7;--surface:#FFFFFF;--sunk:#F0F1F3;--line:#EEF0F2;--ink:#2B2B2B;--sub:#6B7684;--accent:#FCCE2B;--accent-ink:#2B2B2B;--accent-soft:#FFF3C4;
+  --warn:#B35400;--warn-soft:#FFF0DC;--ok:#2B8A3E;--ok-soft:#E3F6E7;--dark:#3A3A3A;--tf:var(--sans);--tw:800;--nf:var(--sans);--r:18px;--r2:14px;color-scheme:light}
+[data-theme="kt"] .list,[data-theme="kt"] .form,[data-theme="kt"] .empty,[data-theme="kt"] .mcard,[data-theme="kt"] .copybox,[data-theme="kt"] .hcard,[data-theme="kt"] .hcats{border:0;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+[data-theme="kt"] .btn{border:0;box-shadow:0 2px 12px rgba(0,0,0,.04);font-weight:800}
+[data-theme="kt"] .btn.primary{background:var(--dark);color:var(--accent);box-shadow:0 10px 22px rgba(0,0,0,.2);border-radius:18px;min-height:56px}
+[data-theme="kt"] .storebtn,[data-theme="kt"] .iconbtn,[data-theme="kt"] .pill{border:0;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+[data-theme="kt"] .slip{background:var(--accent);color:var(--ink);border:0;border-radius:var(--r);box-shadow:none;margin-bottom:4px}
+[data-theme="kt"] .slip::after{display:none}
+[data-theme="kt"] .slip .lbl{color:rgba(43,43,43,.75);letter-spacing:0;font-size:14px;font-weight:700}
+[data-theme="kt"] .slip .big{font-size:44px;font-weight:800;letter-spacing:-1.6px}
+[data-theme="kt"] .slip .meta{border-top:1px solid rgba(0,0,0,.12);color:var(--ink);font-weight:700}
+[data-theme="kt"] .bars span{background:rgba(255,255,255,.6)}
+[data-theme="kt"] .bars span.on{background:rgba(43,43,43,.28)}
+[data-theme="kt"] .bars span.today{background:var(--dark)}
+[data-theme="kt"] .dock{background:#fff;border-top:0;border-radius:24px 24px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.07)}
+[data-theme="kt"] .actbar .iconbtn.lg{background:#F4F5F7;box-shadow:none;border-radius:18px;color:#4E5968;width:56px;height:56px}
+[data-theme="kt"] .navbar .nav{position:relative;background:transparent;border:0;box-shadow:none;color:#9AA3AE;font-weight:700}
+[data-theme="kt"] .navbar .nav:active{transform:none}
+[data-theme="kt"] .navbar .nav.on{background:transparent;color:var(--ink);box-shadow:none}
+[data-theme="kt"] .navbar .nav.on:before{content:"";position:absolute;top:-6px;left:50%;margin-left:-13px;width:26px;height:4px;border-radius:0 0 6px 6px;background:var(--accent)}
+[data-theme="kt"] .link,[data-theme="kt"] .by,[data-theme="kt"] .sopt .tick,[data-theme="kt"] .hcats .more,[data-theme="kt"] .paybanner span:last-child,[data-theme="kt"] .tname span[style]{color:#8A6A00!important}
+[data-theme="kt"] #undobar button{color:#222}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) #app{background:var(--accent);padding-top:18px;padding-bottom:0!important;gap:12px}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .sheet{display:flex;flex-direction:column;gap:12px;flex:1;background:#fff;border-radius:30px 30px 0 0;margin:8px -16px 0;padding:28px 22px calc(130px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(0,0,0,.08);position:relative}
+body.hasact:is([data-view="home"]) .sheet{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .sheet:before{content:"";position:absolute;top:10px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:9px;background:#E2E5E9}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .storebtn{background:rgba(255,255,255,.55);border:0;box-shadow:none;border-radius:99px;font-size:14px;font-weight:800;min-height:38px;padding:6px 14px 6px 12px}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .iconbtn{background:rgba(255,255,255,.55);border:0;box-shadow:none;border-radius:50%}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .sheet .iconbtn{background:#F4F5F7}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .hmlabel{color:var(--ink)}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .top .title{font-size:24px;font-weight:800;letter-spacing:-.6px;color:var(--ink)}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .monthnav .title{font-size:22px}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .hsum{grid-template-columns:1fr;gap:10px;margin-top:4px}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .hsum .hcard{box-shadow:none;background:transparent;padding:0;border:0}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .hsum .hcard:first-child .lbl{font-size:16px;font-weight:700;color:rgba(43,43,43,.75)}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .hsum .hcard:first-child .v{font-size:54px;letter-spacing:-2px;font-weight:800;color:var(--ink);line-height:1.1;overflow:visible}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .hsum .hcard:first-child .s{display:inline-flex;margin-top:8px;background:var(--dark);color:var(--accent);border-radius:99px;padding:6px 13px;font-size:13.5px;font-weight:800}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .hsum .hcard:last-child{background:rgba(255,255,255,.5);border-radius:18px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .hsum .hcard:last-child .v{font-size:20px;margin:0}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .hsum .hcard:last-child .s{flex-basis:100%;color:rgba(43,43,43,.75)!important}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .hcats{background:#F8F9FA;box-shadow:none;border-radius:18px}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .dayhead{padding:10px 2px 2px}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .list{background:transparent;box-shadow:none;border-radius:0}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .item{padding:12px 0;min-height:64px;border-top:0}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .item:hover{background:transparent}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .empty{background:#F8F9FA;box-shadow:none}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .seg{background:rgba(255,255,255,.5);border:0;border-radius:99px;padding:4px}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .seg button{border-radius:99px;color:rgba(43,43,43,.7)}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .seg button.on{background:var(--dark);color:var(--accent)}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) #app>.slip{background:transparent;padding:4px 0 0;margin:0}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) #app>.slip .lbl{font-size:16px}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) #app>.slip .big{font-size:46px;letter-spacing:-1.8px}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) #app>.slip .sub{color:rgba(43,43,43,.75)}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .pair{display:flex;gap:8px}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .sheet .pair .btn{width:auto;padding:0 16px;min-height:40px;border-radius:99px;background:#F4F5F7;box-shadow:none;font-size:13.5px;color:#4E5968}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .bksum>div{background:rgba(255,255,255,.5);box-shadow:none}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .form.stable{background:transparent;box-shadow:none;padding:0}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .setme{background:#F8F9FA;border-radius:18px}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .setlist{background:transparent}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .setrow{border-bottom:0;padding:8px 0}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .setrow .si{width:44px;height:44px;border-radius:15px;background:#F4F5F7;display:flex;align-items:center;justify-content:center}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .toggle{background:#F8F9FA;box-shadow:none}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .note{background:#FFF8DB;color:#5b4a00}
 [hidden]{display:none!important}
 .hbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .hbar .storebtn{flex:0 1 auto;min-width:0}
@@ -577,7 +666,7 @@ function vHome(){
   (noStore?'<div class="err">'+(isAdmin()?'매장을 먼저 추가해 주세요. 왼쪽 위 매장 버튼을 누르세요.':'배정된 매장이 없어요. 관리자에게 요청해 주세요.')+'</div>':'')+
   (NATIVE&&S.payItems&&S.payItems.length?'<button class="paybanner" data-act="payqueue"><span>🔔 결제·통장 알림 <b class="num">'+S.payItems.length+'건</b> 확인 대기</span><span>확인 ›</span></button>':'')+
   homeSum(m)+homeRecent(m)+
-  (S.store==='all'&&!noStore?'<div class="fname">전체 보기 중에는 <b>'+esc(storeName(targetStore()))+'</b>(으)로 저장돼요</div>':'');
+  (S.store==='all'&&!noStore?'<div class="fname">전체 보기 중에는 <b>'+esc(storeName(targetStore()))+'</b>(으)로 저장돼요</div>':'')+'</div>';
 }
 function homeSum(m){
   var list=monthEntries(m);var total=dayTotal(list);var cur=m===todayStr().slice(0,7);
@@ -590,7 +679,7 @@ function homeSum(m){
   return '<div class="hsum">'+
     '<div class="hcard"><div class="lbl">'+(cur?'오늘':'하루 평균')+'</div><div class="v num">'+won(cur?dayTotal(tl):Math.round(total/(days||1)))+'</div><div class="s">'+(cur?tl.length+'건':ml(m))+'</div></div>'+
     '<div class="hcard"><div class="lbl">'+(cur?'이번 달':ml(m))+'</div><div class="v num">'+won(total)+'</div><div class="s'+(pct>0?' up':pct<0?' down':'')+'">'+cmp+'</div></div></div>'+
-    (rows.length?'<button class="hcats" data-act="stats">'+catBar(rows,total)+'<span class="leg"><span>'+leg+'</span><span class="more">분류별 보기 ›</span></span></button>':'')}
+    '<div class="sheet">'+(rows.length?'<button class="hcats" data-act="stats">'+catBar(rows,total)+'<span class="leg"><span>'+leg+'</span><span class="more">분류별 보기 ›</span></span></button>':'')}
 function homeRecent(m){
   var list=monthEntries(m).slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(b.at||0)-(a.at||0)});
   var order=[],days={};list.forEach(function(e){if(!days[e.date]){if(order.length>=3)return;days[e.date]=[];order.push(e.date)}days[e.date].push(e)});
@@ -617,9 +706,9 @@ function bankHome(m){
   var tin=dayTotal(list.filter(function(e){return e.kind==='in'})),tout=dayTotal(list.filter(function(e){return e.kind==='out'}));
   var days={},order=[];list.forEach(function(e){if(!days[e.date]){days[e.date]=[];order.push(e.date)}days[e.date].push(e)});
   return '<div class="bksum"><div><div class="lbl">↙ 들어온 돈</div><div class="v num bkin">+'+won(tin).replace(/^₩/,'')+'</div></div><div><div class="lbl">↗ 나간 돈</div><div class="v num bkout">−'+won(tout).replace(/^₩/,'')+'</div></div></div>'+
-    '<div class="fname">통장 금액은 "쓴 돈" 합계에 더하지 않아요. 실제 지출인 출금은 눌러서 <b>가계부로 옮기기</b>를 하세요.</div>'+
+    '<div class="sheet"><div class="fname">통장 금액은 "쓴 돈" 합계에 더하지 않아요. 실제 지출인 출금은 눌러서 <b>가계부로 옮기기</b>를 하세요.</div>'+
     (order.length?order.map(function(d){return '<div class="sec"><h2>'+md(d)+'</h2></div><div class="list">'+days[d].map(bankItem).join('')+'</div>'}).join(''):
-      '<div class="empty">이 달의 통장 입출금이 없어요.<br>'+(NATIVE?'설정에서 앱 알림 읽기를 켜면 은행 입출금 알림이 오면 물어봐요.':'안드로이드 앱 "오늘얼마(가계부)"에서 은행 알림을 받아 기록할 수 있어요.')+'</div>')}
+      '<div class="empty">이 달의 통장 입출금이 없어요.<br>'+(NATIVE?'설정에서 앱 알림 읽기를 켜면 은행 입출금 알림이 오면 물어봐요.':'안드로이드 앱 "오늘얼마(가계부)"에서 은행 알림을 받아 기록할 수 있어요.')+'</div>')+'</div>'}
 function homeFoot(){
   return '<div class="footrow"><span class="sub">'+(function(){var n=S.me?S.me.name:'';var r=isAdmin()?'관리자':'직원';return esc(n===r?n:n+' · '+r)})()+'</span>'+
   (isAdmin()?'<button class="link" data-act="staff">직원 관리</button><button class="link" data-act="cats">분류 관리</button>':'')+
@@ -742,11 +831,11 @@ function vMonth(){
 }
 function monthSpend(m,body,n){
   return ''+
-  slip(m,'월 합계')+
+  slip(m,'월 합계')+'<div class="sheet">'+
   '<div class="pair"><button class="btn sm" data-act="copy">정산표용 복사</button><button class="btn sm" data-act="csv">CSV 저장</button></div>'+
   (S.copyText?'<div class="copybox"><div style="font-size:14px;font-weight:600">아래 내용을 길게 눌러 복사하세요</div><textarea readonly id="ct">'+esc(S.copyText)+'</textarea><button class="btn sm" data-act="closecopy">닫기</button></div>':'')+
   '<div style="display:flex;flex-direction:column">'+(body||'<div class="empty">이 달에는 기록이 없어요.</div>')+'</div>'+
-  (isAdmin()&&n?'<button class="btn quiet danger" data-act="delmonth" style="margin-top:18px">이 달 기록 모두 삭제</button>':'')}
+  (isAdmin()&&n?'<button class="btn quiet danger" data-act="delmonth" style="margin-top:18px">이 달 기록 모두 삭제</button>':'')+'</div>'}
 function vBatch(){
   var b=S.batch||[];var ok=b.filter(function(x){return x.ok}).length;
   var okList=b.filter(function(x){return x.ok}).map(function(x){var e=byId(x.id);return e&&!e.deleted?itemBtn(e,true):''}).join('');
@@ -771,7 +860,7 @@ function vStats(){
   '<div class="slip"><div class="lbl">'+ml(m)+' 쓴 돈</div><div class="big num">'+won(ta)+'</div><div class="sub" style="font-size:14px;margin-top:4px">'+dtxt+'</div>'+
     '<div class="cmp"><div><span class="sub">'+ml(m)+'</span>'+catBar(ra,ta)+'</div><div><span class="sub">'+ml(pm)+' · '+won(tb)+'</span>'+catBar(rb,tb)+'</div></div>'+
     '<div class="meta"><span>영수증 '+a.length+'건</span><span>지난달 '+b.length+'건</span></div></div>'+
-  (cats.length?'<div class="form stable"><div class="srow3 head"><span></span><span>분류</span><span>이번 달</span><span>지난달</span><span>증감</span></div>'+rows+'</div>':'<div class="empty">두 달 모두 기록이 없어요.</div>')}
+  '<div class="sheet">'+(cats.length?'<div class="form stable"><div class="srow3 head"><span></span><span>분류</span><span>이번 달</span><span>지난달</span><span>증감</span></div>'+rows+'</div>':'<div class="empty">두 달 모두 기록이 없어요.</div>')+'</div>'}
 function paySettings(){
   var s=S.payStatus;if(!s){refreshPayStatus();return '<div class="sec"><h2>결제 문자·알림으로 추가</h2></div><div class="empty">불러오는 중…</div>'}
   var yn=function(act,on){return '<div class="yn"><button class="'+(on?'on':'')+'" data-act="'+act+'" data-on="1" aria-pressed="'+on+'">예</button><button class="'+(on?'':'on')+'" data-act="'+act+'" data-on="0" aria-pressed="'+!on+'">아니요</button></div>'};
@@ -794,7 +883,7 @@ function vBackup(){
   var all=scoped();
   return ''+
   '<div class="top"><div style="width:44px"></div><div class="title">설정</div><div style="width:44px"></div></div>'+
-  '<div class="setme"><b>'+esc(S.me?S.me.name:'')+'</b> · '+(isAdmin()?'관리자':'직원')+'<div class="sub" style="font-size:12px">'+esc(S.myEmail||'')+'</div></div>'+
+  '<div class="sheet"><div class="setme"><b>'+esc(S.me?S.me.name:'')+'</b> · '+(isAdmin()?'관리자':'직원')+'<div class="sub" style="font-size:12px">'+esc(S.myEmail||'')+'</div></div>'+
   '<div class="setlist">'+
     setRow('theme','🎨','테마 · 아이콘 스타일','색과 분류 아이콘 모양')+
     (isAdmin()?setRow('stores','🏪','매장','매장 고르기·추가'):'')+
@@ -814,7 +903,7 @@ function vBackup(){
   '<div class="fname">앱으로 다시 가져올 수 있는 파일이에요.</div>'+
   (isAdmin()?'<div class="sec"><h2>백업 파일 가져오기</h2></div><button class="btn" data-act="importjson">백업 파일 선택</button>'+
     '<div class="fname">이미 있는 기록은 건드리지 않고, 없는 기록만 추가해요.</div>':'')+
-  '<button class="btn quiet" data-act="logout" style="margin-top:10px">로그아웃</button>';
+  '<button class="btn quiet" data-act="logout" style="margin-top:10px">로그아웃</button></div>';
 }
 function sDefault(){return{t:'',period:'all',from:'',to:'',min:'',max:'',cat:'',pay:'',by:'',store:'cur',kind:'spend'}}
 function searchResults(){
@@ -860,12 +949,14 @@ function vSearch(){
   '<div id="sres">'+sResultsHtml()+'</div>'}
 function refreshSearch(){var el=$('#sres');if(el)el.innerHTML=sResultsHtml()}
 var THEMES=[
+  {id:'kt',name:'국민×토스',desc:'노랑 상단 · 하얀 시트',bg:'#FCCE2B',sf:'#FFFFFF',ac:'#3A3A3A',ink:'#2B2B2B',f:'var(--sans)'},
+  {id:'card',name:'노랑 카드',desc:'노랑·흰 카드 · 큰 숫자',bg:'#F4F5F7',sf:'#FFFFFF',ac:'#FCCE2B',ink:'#222222',f:'var(--sans)'},
   {id:'bang',name:'방긋',desc:'노랑·주황 · 주아체',bg:'#FFF4D6',sf:'#FFFDF6',ac:'#F76707',ink:'#3B2F2F',f:"'Jua'"},
   {id:'base',name:'기본',desc:'파랑 · 깔끔한 고딕',bg:'#F3F5F9',sf:'#FFFFFF',ac:'#2B59E8',ink:'#121826',f:'var(--sans)'},
   {id:'diary',name:'다이어리',desc:'종이 · 손글씨',bg:'#F7F1E3',sf:'#FFFDF7',ac:'#D9480F',ink:'#3E3A35',f:"'Gaegu'"},
   {id:'night',name:'나이트',desc:'어두운 화면 · 도현체',bg:'#16120E',sf:'#231D17',ac:'#FFC933',ink:'#F5EBDD',f:"'Do Hyeon'"},
   {id:'mint',name:'민트',desc:'청록 파스텔 · 동글',bg:'#E6FAF3',sf:'#FFFFFF',ac:'#12B886',ink:'#0B3D3A',f:"'Dongle'"}];
-function curTheme(){return document.documentElement.getAttribute('data-theme')||'bang'}
+function curTheme(){return document.documentElement.getAttribute('data-theme')||'kt'}
 function setTheme(id){document.documentElement.setAttribute('data-theme',id);try{localStorage.setItem('receipt-app.theme',id)}catch(e){}
   var t=THEMES.filter(function(x){return x.id===id})[0];var m=document.querySelector('meta[name=theme-color]');if(m&&t)m.setAttribute('content',t.bg);
   if(NATIVE&&t){try{nativeCall('bars',{color:t.bg,dark:id==='night'}).catch(function(){})}catch(x){}}}
@@ -1049,7 +1140,7 @@ function render(){
   var v=S.view;
   var h=v==='login'?vLogin():v==='loading'?vLoading():v==='noaccess'?vNoAccess():v==='busy'?vBusy():v==='result'?vResult():v==='batch'?vBatch():v==='month'?vMonth():v==='staff'?vStaff():v==='confirm'?vConfirm():v==='stats'?vStats():v==='backup'?vBackup():v==='cats'?vCats():v==='search'?vSearch():vHome();
   var dk=dockHtml();h+=dk+dlgHtml()+undoHtml();
-  document.body.classList.toggle('hasdock',!!dk);document.body.classList.toggle('hasact',S.view==='home'&&!!dk);
+  document.body.setAttribute('data-view',S.view);document.body.classList.toggle('hasdock',!!dk);document.body.classList.toggle('hasact',S.view==='home'&&!!dk);
   $('#app').innerHTML=h;
   var fi=$('.dlginput');if(fi&&S.dlg&&!S.dlg.focused){S.dlg.focused=true;fi.focus()}
 }
