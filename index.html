@@ -296,6 +296,9 @@ textarea{width:100%;height:140px;border-radius:10px;border:1px solid var(--line)
 [data-theme="kt"] .navbar .nav.on:before{content:"";position:absolute;top:-6px;left:50%;margin-left:-13px;width:26px;height:4px;border-radius:0 0 6px 6px;background:var(--accent)}
 [data-theme="kt"] .link,[data-theme="kt"] .by,[data-theme="kt"] .sopt .tick,[data-theme="kt"] .hcats .more,[data-theme="kt"] .paybanner span:last-child,[data-theme="kt"] .tname span[style]{color:#8A6A00!important}
 [data-theme="kt"] #undobar button{color:#222}
+[data-theme="kt"] .cat.on{background:var(--accent);border-color:var(--accent);color:#2B2B2B}
+[data-theme="kt"] .cat.on .ci i{background:#8A6A00!important}
+[data-theme="kt"] .cbar{gap:3px}
 [data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) #app{background:var(--accent);padding-top:18px;padding-bottom:0!important;gap:12px}
 [data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .sheet{display:flex;flex-direction:column;gap:12px;flex:1;background:#fff;border-radius:30px 30px 0 0;margin:8px -16px 0;padding:28px 22px calc(130px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(0,0,0,.08);position:relative}
 body.hasact:is([data-view="home"]) .sheet{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
@@ -496,7 +499,12 @@ function icoHtml(key,color,size,st){st=st||iconStyle();
   var inner=st==='a'?'<img src="/icons/cat/t/'+key+'.svg" alt="" draggable="false">':'<i style="-webkit-mask-image:url(/icons/cat/l/'+key+'.svg);mask-image:url(/icons/cat/l/'+key+'.svg);background:'+(st==='b'?'#fff':color)+'"></i>';
   return '<span class="ci ci-'+st+' ci-'+size+'" style="background:'+bg+'" aria-hidden="true">'+inner+'</span>'}
 function catIco(c,size){return icoHtml(catIcon(c),catColor(c),size||'s')}
-function catColor(c){var l=cats();for(var i=0;i<l.length;i++)if(l[i][0]===c)return l[i][1];return '#868E96'}
+/* 국민×토스 테마: 분류 색을 노랑·금색·회색 계열 8가지로 줄여 보여줌 (저장된 분류 색은 그대로) */
+var KT_TXT=['#8A6A00','#3A3A3A','#A67C00','#6B7684','#7A5C00','#4E5968','#B07A00','#667085'];
+var KT_FILL=['#FCCE2B','#3A3A3A','#E0A800','#8B95A1','#FFE27A','#4E5968','#F2B705','#D5D9DF'];
+function ktIdx(c){var l=cats();for(var i=0;i<l.length;i++)if(l[i][0]===c)return i;return l.length}
+function catColor(c){if(curTheme()==='kt')return KT_TXT[ktIdx(c)%KT_TXT.length];var l=cats();for(var i=0;i<l.length;i++)if(l[i][0]===c)return l[i][1];return '#868E96'}
+function catFill(c){return curTheme()==='kt'?KT_FILL[ktIdx(c)%KT_FILL.length]:catColor(c)}
 function normCat(c){return catNames().indexOf(c)>=0?c:'기타'}
 function catSums(list){var m={};list.forEach(function(e){var c=normCat(e.category);m[c]=(m[c]||0)+(e.amount||0)});
   return Object.keys(m).map(function(k){return{cat:k,sum:m[k]}}).filter(function(x){return x.sum>0}).sort(function(a,b){return b.sum-a.sum})}
@@ -508,7 +516,7 @@ function catChips(sel,disabled){
     (isAdmin()&&!disabled?'<div style="text-align:right"><button class="link" data-act="cats" style="min-height:36px;padding:4px 0 0;font-size:13px">분류 편집 ›</button></div>':'')}
 function catBar(rows,total){
   if(!total)return '<div class="cbar empty"></div>';
-  return '<div class="cbar" role="img" aria-label="분류별 지출 막대">'+rows.map(function(r){return '<span style="flex:'+r.sum+';background:'+catColor(r.cat)+'" title="'+esc(r.cat)+' '+won(r.sum)+'"></span>'}).join('')+'</div>'}
+  return '<div class="cbar" role="img" aria-label="분류별 지출 막대">'+rows.map(function(r){return '<span style="flex:'+r.sum+';background:'+catFill(r.cat)+'" title="'+esc(r.cat)+' '+won(r.sum)+'"></span>'}).join('')+'</div>'}
 function catList(rows,total,limit){
   var list=limit?rows.slice(0,limit):rows;
   return '<div class="clist">'+list.map(function(r){var pct=total?Math.round(r.sum/total*100):0;
