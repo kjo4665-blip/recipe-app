@@ -705,7 +705,7 @@ function homeSum(m){
   var tl=list.filter(function(e){return e.date===todayStr()});var pt=dayTotal(monthEntries(prevMonth(m)));
   var pct=pt>0?Math.round((total-pt)/pt*100):null;
   var cmp=pct===null?'지난달 기록 없음':pct===0?'지난달과 같아요':'지난달보다 '+(pct>0?'+':'')+pct+'%';
-  var days=Number(m.slice(5))===Number(todayStr().slice(5,7))&&cur?Number(todayStr().slice(8)):monthInfo(m).days;
+  var mi=monthInfo(m);var days=cur?mi.end:(mi.end>0?mi.end:mi.last);
   var rows=catSums(list);
   var leg=rows.slice(0,4).map(function(r){return esc(r.cat.split('·')[0])+' '+Math.round(r.sum/(total||1)*100)+'%'}).join(' · ');
   return '<div class="hsum">'+
