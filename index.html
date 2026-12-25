@@ -421,6 +421,15 @@ body.hasact:is([data-view="home"]) .sheet{padding-bottom:calc(190px + env(safe-a
 .kbars span{flex:1;min-width:2px;background:#EEF0F2;border-radius:3px 3px 0 0}
 .kbars span.on{background:#E8C23A}.kbars span.today{background:#2B2B2B}
 .kc-bub{position:absolute;top:0;transform:translateX(-50%);background:var(--dark);color:var(--accent);border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.bd-ck{width:58px;height:58px;border-radius:50%;background:var(--accent,#FCCE2B);color:#2B2B2B;margin:0 auto -4px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800}
+.modal .box .bd-h{font-size:20px;font-weight:800;line-height:1.4}.bd-h b{background:var(--accent-soft,#FFF0B3);border-radius:8px;padding:0 6px}
+.bd-sum{background:rgba(0,0,0,.04);border-radius:18px;padding:4px 14px;text-align:left}
+.bd-sum div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;font-size:14px;font-weight:700;border-bottom:1px solid rgba(0,0,0,.06)}.bd-sum div:last-child{border:0}
+.bd-sum em{font-style:normal;opacity:.65}.bd-sum strong{font-weight:800;white-space:nowrap}
+.bd-note{font-size:12.5px;font-weight:700;color:var(--warn,#B35400);text-align:left}
+.bd-hint{font-size:12.5px;opacity:.6;font-weight:700;margin-top:-6px}
+.bd-bt{display:flex;gap:10px}.bd-bt .btn{flex:1;min-height:52px;border-radius:16px}.bd-bt .btn.primary{flex:1.6}
+.modal .bd-bt .btn:not(.primary){background:#F1F3F5;color:#4E5968;box-shadow:none}
 .bk-store{margin:6px 0 0;background:var(--surface);border:2px solid var(--accent,#FCCE2B);border-radius:18px;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .bk-store small{display:block;font-size:12px;color:var(--muted,#8B95A1);font-weight:700}.bk-store b{font-size:16px;font-weight:800}
 .bk-to{display:block;font-size:12px;font-weight:700;opacity:.85;margin-top:2px}
@@ -1261,6 +1270,13 @@ function dlgHtml(){
       '<div class="hdots">'+HELP.map(function(_,i){return '<span class="'+(i===d.i?'on':'')+'"></span>'}).join('')+'</div>'+
       '<div class="pair">'+(d.i>0?'<button class="btn sm" data-act="helpprev">‹ 이전</button>':'<span></span>')+
       (d.i<HELP.length-1?'<button class="btn sm primary" data-act="helpnext">다음 ›</button>':'<button class="btn sm primary" data-act="dlgclose">시작하기</button>')+'</div>';
+  }else if(d.type==='bulkDone'){
+    var bl=function(l,x){return x&&x[0]?'<div><em>'+l+' '+x[0]+'건</em><strong class="num">'+won(x[1])+'</strong></div>':''};
+    inner='<div class="bd-ck" aria-hidden="true">✓</div><h2 class="bd-h">'+d.n+'건을<br><b>'+esc(d.store)+'</b>에<br>등록했어요</h2>'+
+      '<div class="bd-sum">'+bl('카드 지출',d.card)+bl('통장 입금',d.inn)+bl('통장 출금',d.out)+'</div>'+
+      (d.note?'<div class="bd-note">'+esc(d.note)+'</div>':'')+
+      '<div class="bd-hint">잘못 등록했다면 "되돌리기"로 취소할 수 있어요</div>'+
+      '<div class="bd-bt"><button class="btn sm" data-act="bulkundo">되돌리기</button><button class="btn sm primary" data-act="bulkdone">확인</button></div>';
   }else if(d.type==='import'){
     inner='<h2>백업 파일을 가져올까요?</h2><div class="sub">새로 추가될 기록 <b class="num">'+d.rows.length+'건</b><br>이미 있는 기록 '+d.skip+'건은 그대로 둬요</div>'+
       '<div class="pair"><button class="btn sm" data-act="dlgclose">아니요</button><button class="btn sm primary" data-act="import-yes"'+(d.rows.length?'':' disabled')+'>예</button></div>';
@@ -1281,9 +1297,10 @@ function dlgHtml(){
   }
   return '<div class="modal" data-act="dlgclose" role="dialog" aria-modal="true"><div class="box" data-act="noop">'+inner+'</div></div>'}
 function undoHtml(){
-  if(!S.undo)return '';
+  if(!S.undo||S.undo.bulk)return '';
   return '<div id="undobar" role="status"><span>'+esc(S.undo.msg)+'</span><button data-act="undo">되돌리기</button></div>'}
 function render(){
+  if(S.undo&&S.undo.bulk&&!S.afterBack&&!(S.dlg&&S.dlg.type==='bulkDone')){var bu=S.undo;S.undo=null;bu.bulk.items.forEach(function(it){try{payCall('remove',{id:it.id}).catch(function(){})}catch(x){}})}
   var v=S.view;
   var h=v==='login'?vLogin():v==='loading'?vLoading():v==='noaccess'?vNoAccess():v==='busy'?vBusy():v==='result'?vResult():v==='batch'?vBatch():v==='month'?vMonth():v==='staff'?vStaff():v==='confirm'?vConfirm():v==='bulk'?vBulk():v==='stats'?vStats():v==='backup'?vBackup():v==='cats'?vCats():v==='search'?vSearch():vHome();
   var dk=dockHtml();h+=dk+dlgHtml()+undoHtml();
@@ -1305,7 +1322,7 @@ window.addEventListener('popstate',function(ev){
   if(S.exiting)return;
   if(st.v==='root'){S.view='home';S.dlg={type:'exit'};render();return}
   if(S.queue&&st.v!=='confirm'){S.queue=null;S.qi=0;toast('저장하지 않고 나왔어요')}
-  S.dlg=null;S.view=st.v;if(st.cur)S.cur=st.cur;if(st.month)S.month=st.month;S.copyText='';S.err=S.pendingErr||'';S.pendingErr='';render()});
+  S.dlg=null;S.view=st.v;if(st.cur)S.cur=st.cur;if(st.month)S.month=st.month;S.copyText='';S.err=S.pendingErr||'';S.pendingErr='';render();if(S.afterBack){var af=S.afterBack;S.afterBack=null;af()}});
 window.__appBack=function(){
   if(S.dlg&&S.dlg.type==='exit'){S.dlg=null;history.pushState({v:'home'},'');render();return true}
   if(!S.started||!S.me)return false;
@@ -1652,11 +1669,13 @@ function bulkRegister(){
   S.payItems=(S.payItems||[]).filter(function(x){return !gone[x.id]});
   clearTimeout(softDelete._t);
   S.undo={ids:list.map(function(e){return e.id}),msg:list.length+'건 등록했어요 · '+storeName(B.store),bulk:{items:items}};
-  softDelete._t=setTimeout(bulkFlush,10000);
-  S.bulk=null;
+  var sm=function(f){var c=0,t=0;list.forEach(function(e){if(f(e)){c++;t+=e.amount||0}});return [c,t]};
   var other=months.filter(function(m){return m!==S.month});
-  history.back();
-  toast(list.length+'건을 '+storeName(B.store)+'에 등록했어요'+(skipped?' · '+skipped+'건은 금액·날짜가 맞지 않아 건너뛰었어요':'')+(other.length?' · '+other.map(ml).join(', ')+'에 들어갔어요':''))}
+  var dd={type:'bulkDone',store:storeName(B.store),n:list.length,card:sm(function(e){return !isBank(e)}),inn:sm(function(e){return e.kind==='in'}),out:sm(function(e){return e.kind==='out'}),
+    note:(skipped?skipped+'건은 금액·날짜가 맞지 않아 건너뛰었어요. ':'')+(other.length?other.map(ml).join(', ')+'에 들어갔어요.':'')};
+  S.bulk=null;
+  var shown=false;var show=function(){if(shown)return;shown=true;if(S.undo&&S.undo.bulk)openDlg(dd)};
+  S.afterBack=show;history.back();setTimeout(function(){if(S.afterBack){S.afterBack=null;show()}},700)}
 function bulkFlush(){
   var u=S.undo;if(!u||!u.bulk)return;clearTimeout(softDelete._t);S.undo=null;
   u.bulk.items.forEach(function(it){try{payCall('remove',{id:it.id}).catch(function(){})}catch(x){}});
@@ -1863,6 +1882,8 @@ document.addEventListener('click',function(ev){
     if(ns!==B2.store){B2.store=ns;B2.rows.forEach(function(r){r.dup=bulkDup(r.it,ns);r.on=!r.dup});toast('등록할 매장을 '+storeName(ns)+'(으)로 바꿨어요')}
     if(B2.remember){try{localStorage.setItem('receipt-app.paystore',ns)}catch(x){}}
     B2.storeSheet=false;B2.pend=null;render()}}
+  else if(a==='bulkdone'){S.dlg=null;bulkFlush();render()}
+  else if(a==='bulkundo'){var ub=S.undo;S.dlg=null;if(ub&&ub.bulk)undoBulk(ub);else render()}
   else if(a==='bulkcatclose'){if(S.bulk){S.bulk.catFor=null;render()}}
   else if(a==='bulksame'){if(S.bulk){S.bulk.same=!S.bulk.same;render()}}
   else if(a==='bulkpick'){var B3=S.bulk;if(B3&&B3.rows[B3.catFor]){var cr=B3.rows[B3.catFor],cat=b.getAttribute('data-cat'),pl=cr.d.place;
