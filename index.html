@@ -382,6 +382,45 @@ body.hasact:is([data-view="home"]) .sheet{padding-bottom:calc(190px + env(safe-a
 .bk-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:460px;margin:0 auto;background:var(--surface);padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.12)}
 .bk-sum span:first-child{white-space:nowrap}.bk-sum span:last-child{text-align:right}
 .bk-sum{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:800;color:var(--sub);margin-bottom:10px}
+/* ---- 국민×토스 홈·내역 2차 ---- */
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) #app{background:radial-gradient(circle at 88% 4%,rgba(255,255,255,.30) 0 120px,transparent 121px),radial-gradient(circle at -4% 34%,rgba(255,255,255,.16) 0 100px,transparent 101px),linear-gradient(165deg,#FFE27A 0%,#FCCE2B 40%,#F5BF12 100%)}
+[data-theme="kt"] .dock{background:linear-gradient(to top,#fff 62%,rgba(255,255,255,0));box-shadow:none;border-radius:0}
+[data-theme="kt"] .navbar{background:#fff;border-radius:28px;padding:6px;gap:4px;margin:4px 0 12px;box-shadow:0 8px 26px rgba(0,0,0,.14)}
+[data-theme="kt"] .navbar .nav{border-radius:22px;min-height:54px}
+[data-theme="kt"] .navbar .nav.on{background:var(--dark);color:var(--accent)}
+[data-theme="kt"] .navbar .nav.on:before{display:none}
+[data-theme="kt"] .actbar .iconbtn.lg{background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .hmonth{background:rgba(255,255,255,.5);border-radius:99px;padding:3px;gap:2px;margin-top:0}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .hmonth .iconbtn{background:var(--dark);color:var(--accent);width:34px;height:34px}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .dayhead{align-items:center}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .dayhead .dh-today{background:#FFF0B3;border-radius:99px;padding:3px 11px;color:#2B2B2B}
+[data-theme="kt"] body:is([data-view="home"],[data-view="month"],[data-view="stats"],[data-view="backup"]) .cattag{background:#F1F3F5;border-radius:6px;padding:1px 7px;color:#2B2B2B!important;font-size:12px;font-weight:800}
+.kcard{background:#fff;border-radius:26px;padding:18px 18px 16px;box-shadow:0 10px 30px rgba(120,80,0,.14)}
+.kc-top{display:flex;justify-content:space-between;align-items:center}
+.kc-l{font-size:14px;font-weight:700;color:#6B7684}
+.kc-chip{background:var(--dark);color:var(--accent);border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:800}
+.kc-s{font-size:13px;font-weight:700;color:#6B7684}
+.kc-big{font-size:clamp(32px,11vw,46px);font-weight:800;letter-spacing:-1.8px;line-height:1.12;margin:2px 0 12px;white-space:nowrap}
+.kpace{background:#FFF7D6;border-radius:18px;padding:12px 14px}
+.kp-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:700}.kp-t b{font-size:15px;font-weight:800}
+.kp-d{color:#6B7684;font-weight:800;white-space:nowrap}.kp-d.up{color:#B42318}.kp-d.down{color:#006B45}
+.kp-bar{position:relative;height:10px;border-radius:9px;background:#fff;margin:10px 0 8px}
+.kp-bar i{display:block;height:100%;border-radius:9px;background:#2B2B2B}
+.kp-bar u{position:absolute;top:-4px;width:4px;height:18px;margin-left:-2px;background:#D92D20;border-radius:3px}
+.kp-f{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:#8B95A1}
+.kchips{display:flex;gap:8px;overflow-x:auto;width:100%;border:0;background:transparent;padding:2px 0 4px;text-align:left;scrollbar-width:none;color:var(--ink)}
+.kchips::-webkit-scrollbar{display:none}
+.kch{flex:none;background:#F4F5F7;border-radius:99px;padding:9px 14px;font-size:13.5px;font-weight:800;color:#2B2B2B}
+.kch b{color:#8A6A00;font-weight:800}.kch.on{background:var(--dark);color:#fff}.kch.on b{color:var(--accent)}
+.kch.more{background:transparent;color:#8A6A00;padding-left:4px}
+.ktop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kt-title{font-size:30px;font-weight:800;letter-spacing:-1px}
+.krow2{display:flex;justify-content:space-between;align-items:center}
+.kbars-w{position:relative;padding-top:26px}
+.kbars{display:flex;align-items:flex-end;gap:3px;height:70px}
+.kbars span{flex:1;min-width:2px;background:#EEF0F2;border-radius:3px 3px 0 0}
+.kbars span.on{background:#E8C23A}.kbars span.today{background:#2B2B2B}
+.kc-bub{position:absolute;top:0;transform:translateX(-50%);background:var(--dark);color:var(--accent);border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
 .bk-store{margin:6px 0 0;background:var(--surface);border:2px solid var(--accent,#FCCE2B);border-radius:18px;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .bk-store small{display:block;font-size:12px;color:var(--muted,#8B95A1);font-weight:700}.bk-store b{font-size:16px;font-weight:800}
 .bk-to{display:block;font-size:12px;font-weight:700;opacity:.85;margin-top:2px}
@@ -730,7 +769,32 @@ function vHome(){
   homeSum(m)+homeRecent(m)+
   (S.store==='all'&&!noStore?'<div class="fname">전체 보기 중에는 <b>'+esc(storeName(targetStore()))+'</b>(으)로 저장돼요</div>':'')+'</div>';
 }
+function homeSumKt(m){
+  var list=monthEntries(m),total=dayTotal(list),cur=m===todayStr().slice(0,7);
+  var tl=list.filter(function(e){return e.date===todayStr()});var pt=monthTotal(prevMonth(m));
+  var pct=pt>0?Math.round((total-pt)/pt*100):null;
+  var mi=monthInfo(m);var days=cur?mi.end:(mi.end>0?mi.end:mi.last);var sc=Math.max(total,pt,1);
+  var dtxt=pct===null?'지난달 기록 없음':pct===0?'지난달과 같아요':(pct>0?'▲':'▼')+' 지난달보다 '+Math.abs(pct)+'%';
+  var rows=catSums(list);
+  var chips=rows.slice(0,4).map(function(r,i){return '<span class="kch'+(i===0?' on':'')+'">'+esc(r.cat.split('·')[0])+' <b>'+Math.round(r.sum/(total||1)*100)+'%</b></span>'}).join('');
+  return '<div class="kcard"><div class="kc-top"><span class="kc-l">'+(cur?'오늘 쓴 돈':'하루 평균')+'</span><span class="kc-chip">'+(cur?tl.length+'건':Number(m.slice(5))+'월')+'</span></div>'+
+    '<div class="kc-big num">'+won(cur?dayTotal(tl):Math.round(total/(days||1)))+'</div>'+
+    '<div class="kpace"><div class="kp-t"><span>'+(cur?'이번 달':ml(m))+' <b class="num">'+won(total)+'</b></span><span class="kp-d'+(pct>0?' up':pct<0?' down':'')+'">'+dtxt+'</span></div>'+
+    '<div class="kp-bar" role="img" aria-label="'+(cur?'이번 달':ml(m))+' 지출 '+won(total)+(pt>0?', 지난달 '+won(pt):'')+'"><i style="width:'+Math.round(total/sc*100)+'%"></i>'+(pt>0?'<u style="left:'+Math.round(pt/sc*100)+'%"></u>':'')+'</div>'+
+    '<div class="kp-f"><span>'+(pt>0?'빨간 선 = 지난달 합계':'')+'</span><span class="num">'+(pt>0?won(pt):'')+'</span></div></div></div>'+
+    '<div class="sheet">'+(rows.length?'<button class="kchips" data-act="stats" aria-label="분류별 보기">'+chips+'<span class="kch more">분류별 보기 ›</span></button>':'')}
+function monthCardKt(m){
+  var n=monthEntries(m).length;var info=monthInfo(m);var sums={},max=0;
+  monthEntries(m).forEach(function(e){var d=Number(e.date.slice(8));sums[d]=(sums[d]||0)+(e.amount||0)});
+  for(var k in sums)if(sums[k]>max)max=sums[k];
+  var td=todayStr();var tm=td.slice(0,7)===m?Number(td.slice(8)):0;var bars='';
+  for(var d=1;d<=info.last;d++){var v=sums[d]||0;var h=max?Math.max(v?8:3,Math.round(v/max*100)):3;
+    bars+='<span class="'+(v?'on':'')+(d===tm?' today':'')+'" style="height:'+h+'%" title="'+d+'일 '+won(v)+'"></span>'}
+  var bub=tm&&sums[tm]?'<div class="kc-bub" style="left:'+Math.min(84,Math.max(16,(tm-.5)/info.last*100)).toFixed(1)+'%">오늘 '+won(sums[tm])+'</div>':'';
+  return '<div class="kcard"><div class="kc-top"><span class="kc-l">월 합계</span><span class="kc-s">영수증 '+n+'건</span></div><div class="kc-big num">'+won(monthTotal(m))+'</div>'+
+    '<div class="kbars-w">'+bub+'<div class="kbars" role="img" aria-label="'+ml(m)+' 일별 지출">'+bars+'</div></div></div>'}
 function homeSum(m){
+  if(curTheme()==='kt')return homeSumKt(m);
   var list=monthEntries(m);var total=dayTotal(list);var cur=m===todayStr().slice(0,7);
   var tl=list.filter(function(e){return e.date===todayStr()});var pt=dayTotal(monthEntries(prevMonth(m)));
   var pct=pt>0?Math.round((total-pt)/pt*100):null;
@@ -747,7 +811,7 @@ function homeRecent(m){
   var order=[],days={};list.forEach(function(e){if(!days[e.date]){if(order.length>=3)return;days[e.date]=[];order.push(e.date)}days[e.date].push(e)});
   if(!order.length)return '<div class="empty">이 달에 정리한 영수증이 없어요.<br>아래 <b>영수증 '+(NATIVE?'스캔':'찍기')+'</b>으로 기록해 보세요.</div>';
   var td=todayStr();
-  return order.map(function(d){return '<div class="dayhead"><span>'+(d===td?'오늘 · ':'')+md(d)+'</span><span class="num">'+won(dayTotal(days[d]))+'</span></div><div class="list">'+days[d].map(function(e){return itemBtn(e,false)}).join('')+'</div>'}).join('')+
+  return order.map(function(d){return '<div class="dayhead"><span'+(d===td?' class="dh-today"':'')+'>'+(d===td?'오늘 · ':'')+md(d)+'</span><span class="num">'+won(dayTotal(days[d]))+'</span></div><div class="list">'+days[d].map(function(e){return itemBtn(e,false)}).join('')+'</div>'}).join('')+
     '<button class="link allrec" data-act="month">'+ml(m)+' 내역 전체 보기 ›</button>'}
 function dockHtml(){
   var v=S.view;var tabs=['home','month','stats','backup'];if(tabs.indexOf(v)<0||!S.me||S.dlg&&S.dlg.type==='help'&&false)return '';
@@ -883,17 +947,20 @@ function vMonth(){
   var m=S.month;var days=byDay(m).slice().reverse();var n=monthEntries(m).length;
   var body=days.map(function(day){
     if(!day.list.length)return '<div class="zero"><span>'+md(day.date)+'</span><span class="num">₩0</span></div>';
-    return '<div class="dayhead"><span>'+md(day.date)+'</span>'+(day.list.length>1?'<span>일 합계 <span class="num">'+won(dayTotal(day.list))+'</span></span>':'')+'</div><div class="list">'+day.list.map(function(e){return itemBtn(e,false)}).join('')+'</div>'}).join('');
-  return ''+
+    return '<div class="dayhead"><span'+(day.date===todayStr()?' class="dh-today"':'')+'>'+md(day.date)+'</span>'+(day.list.length>1?'<span>일 합계 <span class="num">'+won(dayTotal(day.list))+'</span></span>':'')+'</div><div class="list">'+day.list.map(function(e){return itemBtn(e,false)}).join('')+'</div>'}).join('');
+  var kt=curTheme()==='kt';
+  var head=kt?'<div class="ktop"><div class="kt-title">'+ml(m)+'</div><div class="hmonth kt-nav"><button class="iconbtn sm" data-act="prev" aria-label="이전 달">'+BACK+'</button><button class="iconbtn sm" data-act="next" aria-label="다음 달">'+NEXT+'</button></div></div>'+
+    '<div class="krow2">'+storeBtn()+'<button class="iconbtn sm" data-act="search" aria-label="검색">'+SEARCH+'</button></div>':
   '<div class="top"><div style="width:44px"></div>'+
-    '<div class="monthnav"><button class="iconbtn sm" data-act="prev" aria-label="이전 달">'+BACK+'</button><div class="title">'+ml(m)+'</div><button class="iconbtn sm" data-act="next" aria-label="다음 달">'+NEXT+'</button></div><button class="iconbtn" data-act="search" aria-label="검색">'+SEARCH+'</button></div>'+
-  '<div>'+storeBtn()+'</div>'+
+    '<div class="monthnav"><button class="iconbtn sm" data-act="prev" aria-label="이전 달">'+BACK+'</button><div class="title">'+ml(m)+'</div><button class="iconbtn sm" data-act="next" aria-label="다음 달">'+NEXT+'</button></div> <button class="iconbtn" data-act="search" aria-label="검색">'+SEARCH+'</button></div>'+
+  '<div>'+storeBtn()+'</div>';
+  return head+
   '<div class="seg" role="tablist"><button role="tab" data-act="tab" data-t="spend" class="'+(S.tab!=='bank'?'on':'')+'" aria-selected="'+(S.tab!=='bank')+'">쓴 돈</button><button role="tab" data-act="tab" data-t="bank" class="'+(S.tab==='bank'?'on':'')+'" aria-selected="'+(S.tab==='bank')+'">통장</button></div>'+
   (S.tab==='bank'?bankHome(m):monthSpend(m,body,n));
 }
 function monthSpend(m,body,n){
   return ''+
-  slip(m,'월 합계')+'<div class="sheet">'+
+  (curTheme()==='kt'?monthCardKt(m):slip(m,'월 합계'))+'<div class="sheet">'+
   '<div class="pair"><button class="btn sm" data-act="copy">정산표용 복사</button><button class="btn sm" data-act="csv">CSV 저장</button></div>'+
   (S.copyText?'<div class="copybox"><div style="font-size:14px;font-weight:600">아래 내용을 길게 눌러 복사하세요</div><textarea readonly id="ct">'+esc(S.copyText)+'</textarea><button class="btn sm" data-act="closecopy">닫기</button></div>':'')+
   '<div style="display:flex;flex-direction:column">'+(body||'<div class="empty">이 달에는 기록이 없어요.</div>')+'</div>'+
