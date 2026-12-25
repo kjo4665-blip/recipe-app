@@ -798,7 +798,7 @@ function monthNav(){
     '<button class="iconbtn sm" data-act="next" aria-label="다음 달">'+NEXT+'</button></div>'}
 function homeSlip(m){
   var list=monthEntries(m);var total=dayTotal(list);var rows=catSums(list);
-  return '<div class="slip"><div class="lbl">'+(m===todayStr().slice(0,7)?'이번 달 쓴 돈':ml(m)+' 쓴 돈')+'</div><div class="big num">'+won(total)+'</div>'+
+  return '<div class="slip"><div class="lbl">'+(m===todayStr().slice(0,7)?'이번 달 지출':ml(m)+' 지출')+'</div><div class="big num">'+won(total)+'</div>'+
     catBar(rows,total)+(rows.length?catList(rows,total,5):'<div class="sub" style="font-size:13px;margin-top:10px">아직 기록이 없어요</div>')+
     '<div class="meta"><span>영수증 '+list.length+'건</span><button class="link" data-act="stats" style="min-height:0;padding:0">통계 보기 ›</button></div></div>'}
 function vHome(){
@@ -821,7 +821,7 @@ function homeSumKt(m){
   var dtxt=pct===null?'지난달 기록 없음':pct===0?'지난달과 같아요':(pct>0?'▲':'▼')+' 지난달보다 '+Math.abs(pct)+'%';
   var rows=catSums(list);
   var chips=rows.slice(0,4).map(function(r,i){return '<span class="kch'+(i===0?' on':'')+'">'+esc(r.cat.split('·')[0])+' <b>'+Math.round(r.sum/(total||1)*100)+'%</b></span>'}).join('');
-  return '<div class="kcard"><div class="kc-top"><span class="kc-l">'+(cur?'오늘 쓴 돈':'하루 평균')+'</span><span class="kc-chip">'+(cur?tl.length+'건':Number(m.slice(5))+'월')+'</span></div>'+
+  return '<div class="kcard"><div class="kc-top"><span class="kc-l">'+(cur?'오늘 지출':'하루 평균')+'</span><span class="kc-chip">'+(cur?tl.length+'건':Number(m.slice(5))+'월')+'</span></div>'+
     '<div class="kc-big num">'+won(cur?dayTotal(tl):Math.round(total/(days||1)))+'</div>'+
     '<div class="kpace'+(pt>0?' tap':'')+(pt>0&&S.paceOpen?' open':'')+'"'+(pt>0?' data-act="pace" role="button" tabindex="0" aria-expanded="'+!!S.paceOpen+'"':'')+'><div class="kp-t"><span>'+(cur?'이번 달':ml(m))+' <b class="num">'+won(total)+'</b></span><span class="kp-d'+(pct>0?' up':pct<0?' down':'')+'">'+dtxt+'</span></div>'+
     '<div class="kp-bar" role="img" aria-label="'+(cur?'이번 달':ml(m))+' 지출 '+won(total)+(pt>0?', 지난달 '+won(pt):'')+'"><i style="width:'+Math.round(total/sc*100)+'%"></i>'+(pt>0?'<u style="left:'+Math.round(pt/sc*100)+'%"></u>':'')+'</div>'+
@@ -885,7 +885,7 @@ function bankHome(m){
   var tin=dayTotal(list.filter(function(e){return e.kind==='in'})),tout=dayTotal(list.filter(function(e){return e.kind==='out'}));
   var days={},order=[];list.forEach(function(e){if(!days[e.date]){days[e.date]=[];order.push(e.date)}days[e.date].push(e)});
   return '<div class="bksum"><div><div class="lbl">↙ 들어온 돈</div><div class="v num bkin">+'+won(tin).replace(/^₩/,'')+'</div></div><div><div class="lbl">↗ 나간 돈</div><div class="v num bkout">−'+won(tout).replace(/^₩/,'')+'</div></div></div>'+
-    '<div class="sheet"><div class="fname">통장 금액은 "쓴 돈" 합계에 더하지 않아요. 실제 지출인 출금은 눌러서 <b>가계부로 옮기기</b>를 하세요.</div>'+
+    '<div class="sheet"><div class="fname">통장 금액은 "지출" 합계에 더하지 않아요. 실제 지출인 출금은 눌러서 <b>가계부로 옮기기</b>를 하세요.</div>'+
     (order.length?order.map(function(d){return '<div class="sec"><h2>'+md(d)+'</h2></div><div class="list">'+days[d].map(bankItem).join('')+'</div>'}).join(''):
       '<div class="empty">이 달의 통장 입출금이 없어요.<br>'+(NATIVE?'설정에서 앱 알림 읽기를 켜면 은행 입출금 알림이 오면 물어봐요.':'안드로이드 앱 "오늘얼마(가계부)"에서 은행 알림을 받아 기록할 수 있어요.')+'</div>')+'</div>'}
 function homeFoot(){
@@ -964,7 +964,7 @@ function vResult(){
   return ''+
   '<div class="top"><button class="iconbtn" data-act="home" aria-label="뒤로">'+BACK+'</button><div class="title">'+(isBank(e)?(e.kind==='in'?'통장 입금':'통장 출금'):'영수증 상세')+'</div><div style="width:44px"></div></div>'+
   '<div class="note">'+(ed?'고치면 바로 저장돼요.':'다른 사람이 올린 기록이라 고칠 수 없어요.')+(e.by?' · 등록: <b>'+esc(e.by)+'</b>':'')+'</div>'+
-  (isBank(e)?bankForm(e,dis)+(ed&&e.kind==='out'?'<button class="btn" data-act="tospend">가계부로 옮기기 (쓴 돈에 넣기)</button>':'')+(ed?'<button class="btn quiet danger" data-act="del">이 기록 삭제</button>':''):
+  (isBank(e)?bankForm(e,dis)+(ed&&e.kind==='out'?'<button class="btn" data-act="tospend">가계부로 옮기기 (지출에 넣기)</button>':'')+(ed?'<button class="btn quiet danger" data-act="del">이 기록 삭제</button>':''):
   (e.check?'<div class="err" role="alert">날짜를 읽지 못해 오늘 날짜를 넣었어요. 확인해 주세요.</div>':'')+
   entryForm(e,dis)+
   photoBlock(e,hasFile)+
@@ -990,7 +990,7 @@ function vConfirm(){
   var f=files.get(d.id);if(f&&!d.thumb){try{d.thumb=URL.createObjectURL(f.blob)}catch(x){}}
   return ''+
   '<div class="top"><button class="iconbtn" data-act="home" aria-label="취소하고 돌아가기">'+BACK+'</button><div class="title">'+(d.kind==='in'?'통장 입금 확인':d.kind==='out'?'통장 출금 확인':d.fromPay?'결제 알림 확인':d.manual?'직접 쓰기':'영수증 확인')+(n>1?' <span class="num">'+(S.qi+1)+'/'+n+'</span>':'')+'</div><div style="width:44px"></div></div>'+
-  (isBank(d)?'<div class="note">은행 알림에서 읽은 내용이에요. <b>저장하기</b>를 누르면 <b>통장</b> 탭에 들어가요. "쓴 돈" 합계에는 더하지 않아요.</div>':d.fromPay?'<div class="note">카드 결제 알림에서 읽은 내용이에요. 가게 이름이 잘렸으면 고친 뒤 <b>저장하기</b>를 눌러 주세요.</div>':d.manual?'':'<div class="note">영수증에서 읽은 내용이에요. 틀린 곳이 있으면 고친 뒤 <b>저장하기</b>를 눌러 주세요.</div>')+
+  (isBank(d)?'<div class="note">은행 알림에서 읽은 내용이에요. <b>저장하기</b>를 누르면 <b>통장</b> 탭에 들어가요. "지출" 합계에는 더하지 않아요.</div>':d.fromPay?'<div class="note">카드 결제 알림에서 읽은 내용이에요. 가게 이름이 잘렸으면 고친 뒤 <b>저장하기</b>를 눌러 주세요.</div>':d.manual?'':'<div class="note">영수증에서 읽은 내용이에요. 틀린 곳이 있으면 고친 뒤 <b>저장하기</b>를 눌러 주세요.</div>')+
   (d.check?'<div class="err" role="alert">날짜를 읽지 못해 오늘 날짜를 넣었어요. 확인해 주세요.</div>':'')+
   (d.thumb?'<img class="thumb" src="'+d.thumb+'" alt="찍은 영수증">':'')+
   entryForm(d,'')+
@@ -1008,7 +1008,7 @@ function vMonth(){
     '<div class="monthnav"><button class="iconbtn sm" data-act="prev" aria-label="이전 달">'+BACK+'</button><div class="title">'+ml(m)+'</div><button class="iconbtn sm" data-act="next" aria-label="다음 달">'+NEXT+'</button></div> <button class="iconbtn" data-act="search" aria-label="검색">'+SEARCH+'</button></div>'+
   '<div>'+storeBtn()+'</div>';
   return head+
-  '<div class="seg" role="tablist"><button role="tab" data-act="tab" data-t="spend" class="'+(S.tab!=='bank'?'on':'')+'" aria-selected="'+(S.tab!=='bank')+'">카드</button><button role="tab" data-act="tab" data-t="bank" class="'+(S.tab==='bank'?'on':'')+'" aria-selected="'+(S.tab==='bank')+'">통장</button></div>'+
+  '<div class="seg" role="tablist"><button role="tab" data-act="tab" data-t="spend" class="'+(S.tab!=='bank'?'on':'')+'" aria-selected="'+(S.tab!=='bank')+'">지출</button><button role="tab" data-act="tab" data-t="bank" class="'+(S.tab==='bank'?'on':'')+'" aria-selected="'+(S.tab==='bank')+'">통장</button></div>'+
   (S.tab==='bank'?bankHome(m):monthSpend(m,body,n));
 }
 function monthSpend(m,body,n){
@@ -1047,7 +1047,7 @@ function vStatsKt(){
   '<div class="top"><div style="width:44px"></div><div class="title">통계</div><div style="width:44px"></div></div>'+
   '<div>'+storeBtn()+'</div>'+
   '<div class="ktmonth"><span class="kml">'+ml(m)+'</span><span class="ktnav"><button class="iconbtn sm" data-act="prev" aria-label="이전 달">'+BACK+'</button><button class="iconbtn sm" data-act="next" aria-label="다음 달">'+NEXT+'</button></span></div>'+
-  '<div class="ktcard"><div class="kl">'+Number(m.slice(5))+'월 쓴 돈</div><div class="big num">'+won(ta)+'</div>'+chip+'<div class="km">영수증 '+a.length+'건 · 지난달 '+b.length+'건</div></div>'+
+  '<div class="ktcard"><div class="kl">'+Number(m.slice(5))+'월 지출</div><div class="big num">'+won(ta)+'</div>'+chip+'<div class="km">영수증 '+a.length+'건 · 지난달 '+b.length+'건</div></div>'+
   '<div class="sheet">'+(cs.length?'<div class="kleg"><span><i class="k1"></i>이번 달</span><span><i class="k2"></i>지난달</span></div><div class="khint">분류를 누르면 이번 달·지난달 금액이 보여요</div>'+rows:'<div class="empty">두 달 모두 기록이 없어요.</div>')+'</div>'}
 function vStats(){
   if(curTheme()==='kt')return vStatsKt();
@@ -1061,7 +1061,7 @@ function vStats(){
   return ''+
   '<div class="top"><div style="width:44px"></div><div class="title">통계</div><div style="width:44px"></div></div>'+
   '<div>'+storeBtn()+'</div>'+monthNav()+
-  '<div class="slip"><div class="lbl">'+ml(m)+' 쓴 돈</div><div class="big num">'+won(ta)+'</div><div class="sub" style="font-size:14px;margin-top:4px">'+dtxt+'</div>'+
+  '<div class="slip"><div class="lbl">'+ml(m)+' 지출</div><div class="big num">'+won(ta)+'</div><div class="sub" style="font-size:14px;margin-top:4px">'+dtxt+'</div>'+
     '<div class="cmp"><div><span class="sub">'+ml(m)+'</span>'+catBar(ra,ta)+'</div><div><span class="sub">'+ml(pm)+' · '+won(tb)+'</span>'+catBar(rb,tb)+'</div></div>'+
     '<div class="meta"><span>영수증 '+a.length+'건</span><span>지난달 '+b.length+'건</span></div></div>'+
   '<div class="sheet">'+(cats.length?'<div class="form stable"><div class="srow3 head"><span></span><span>분류</span><span>이번 달</span><span>지난달</span><span>증감</span></div>'+rows+'</div>':'<div class="empty">두 달 모두 기록이 없어요.</div>')+'</div>'}
@@ -1146,7 +1146,7 @@ function vSearch(){
       '<div class="field"><label for="s-cat">분류</label><select id="s-cat">'+opt('','전체',q.cat)+catNames().map(function(c){return opt(c,c,q.cat)}).join('')+'</select></div>'+
       '<div class="field"><label for="s-pay">결제수단</label><select id="s-pay">'+opt('','전체',q.pay)+PAYS.concat(['미확인']).map(function(p){return opt(p,p,q.pay)}).join('')+'</select></div>'+
       '<div class="field"><label for="s-by">등록</label><select id="s-by">'+opt('','전체',q.by)+opt('__admin','관리자',q.by)+Object.keys(names).sort().map(function(n){return opt(n,n,q.by)}).join('')+'</select></div>'+
-      '<div class="field"><label for="s-kind">종류</label><select id="s-kind">'+opt('spend','쓴 돈',q.kind)+opt('bank','통장 입출금',q.kind)+opt('in','통장 입금',q.kind)+opt('out','통장 출금',q.kind)+opt('all','전체',q.kind)+'</select></div>'+
+      '<div class="field"><label for="s-kind">종류</label><select id="s-kind">'+opt('spend','지출',q.kind)+opt('bank','통장 입출금',q.kind)+opt('in','통장 입금',q.kind)+opt('out','통장 출금',q.kind)+opt('all','전체',q.kind)+'</select></div>'+
       '<div class="field"><label for="s-store">매장</label><select id="s-store">'+opt('cur','지금 매장 ('+storeLabel()+')',q.store)+(S.stores.length>1?opt('all','전체 매장',q.store)+S.stores.map(function(s){return opt(s.id,s.name,q.store)}).join(''):'')+'</select></div>'+
     '</div>'+
   '</div>'+
@@ -1169,8 +1169,8 @@ var HELP=[
    m:'<div class="hm-card"><div class="hm-lbl">금액</div><div class="hm-amt num">5,600원</div><div class="hm-row"><span>날짜</span><b>11월 21일</b></div><div class="hm-row"><span>가게</span><b>동네편의점</b></div><div class="hm-btn">저장하기</div></div>'},
   {t:'직접 쓰기도 쉬워요',d:'영수증이 없으면 <b>직접 쓰기</b>로 금액과 분류만 골라 저장하세요. 저장한 기록을 누르면 고치거나 지울 수 있어요.',
    m:'<div class="hm-card"><div class="hm-lbl">금액</div><div class="hm-amt num">12,000원</div><div class="cats mini">'+['식비','카페·간식','장보기','교통·주유','생활용품','기타'].map(function(c,i){return '<span class="cat'+(i===0?' on':'')+'" style="--c:'+catColor(c)+'">'+catIco(c,'s')+c+'</span>'}).join('')+'</div></div>'},
-  {t:'한 달에 얼마 썼을까?',d:'첫 화면 위에서 <b>‹ 달 ›</b>을 넘기며 그 달 쓴 돈과 분류별 막대를 볼 수 있어요. <b>통계</b>에서 지난달과 비교도 돼요.',
-   m:'<div class="hm-card"><div class="hm-lbl">이번 달 쓴 돈</div><div class="hm-amt num">366,900원</div><div class="cbar">'+[['식비',38],['장보기',46],['교통·주유',63],['카페·간식',11]].map(function(x){return '<span style="flex:'+x[1]+';background:'+catColor(x[0])+'"></span>'}).join('')+'</div></div>'},
+  {t:'한 달에 얼마 썼을까?',d:'첫 화면 위에서 <b>‹ 달 ›</b>을 넘기며 그 달 지출과 분류별 막대를 볼 수 있어요. <b>통계</b>에서 지난달과 비교도 돼요.',
+   m:'<div class="hm-card"><div class="hm-lbl">이번 달 지출</div><div class="hm-amt num">366,900원</div><div class="cbar">'+[['식비',38],['장보기',46],['교통·주유',63],['카페·간식',11]].map(function(x){return '<span style="flex:'+x[1]+';background:'+catColor(x[0])+'"></span>'}).join('')+'</div></div>'},
   {t:'매장 · 정리 · 테마',d:'<b>매장 버튼</b>으로 매장을 바꾸고, <b>월별 내역</b>에서 정산표용으로 복사해요. <b>백업</b>에서 전체 기록을 받고, <b>테마</b>에서 화면 분위기를 바꿀 수 있어요.',
    m:'<div class="hm-card"><div class="storebtn" style="pointer-events:none">'+dot('#2B59E8')+'<span class="sn">매장 선택</span>'+CARET+'</div><div class="hm-row" style="margin-top:12px"><span>월별 내역</span><b>정산표용 복사</b></div><div class="hm-row"><span>설정</span><b>테마 · 백업 · 직원</b></div></div>'}
 ];
