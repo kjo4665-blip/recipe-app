@@ -417,6 +417,11 @@ body.hasact:is([data-view="home"]) .sheet{padding-bottom:calc(190px + env(safe-a
 .kp-bar i{display:block;height:100%;border-radius:9px;background:#2B2B2B}
 .kp-bar u{position:absolute;top:-4px;width:4px;height:18px;margin-left:-2px;background:#D92D20;border-radius:3px}
 .kp-f{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:#8B95A1}
+.kpace.tap{cursor:pointer}
+.kp-f .lg{display:flex;align-items:center;gap:6px;color:#4E5968}.kp-f .lg u{display:inline-block;width:4px;height:12px;background:#D92D20;border-radius:2px}
+.kp-det{display:flex;gap:8px;margin-top:12px}.kp-det>div{flex:1;min-width:0;background:#fff;border-radius:12px;padding:8px 10px;font-size:12px;font-weight:700;color:#4E5968;line-height:1.5}
+.kp-det b{display:block;font-size:13.5px;font-weight:800;color:#2B2B2B;white-space:nowrap}
+.kp-det .d.up{background:#FDECEA}.kp-det .d.up b{color:#B42318}.kp-det .d.down{background:#E3F6E7}.kp-det .d.down b{color:#006B45}
 .kchips{display:flex;gap:8px;overflow-x:auto;width:100%;border:0;background:transparent;padding:2px 0 4px;text-align:left;scrollbar-width:none;color:var(--ink)}
 .kchips::-webkit-scrollbar{display:none}
 .kch{flex:none;background:#F4F5F7;border-radius:99px;padding:9px 14px;font-size:13.5px;font-weight:800;color:#2B2B2B}
@@ -802,9 +807,10 @@ function homeSumKt(m){
   var chips=rows.slice(0,4).map(function(r,i){return '<span class="kch'+(i===0?' on':'')+'">'+esc(r.cat.split('·')[0])+' <b>'+Math.round(r.sum/(total||1)*100)+'%</b></span>'}).join('');
   return '<div class="kcard"><div class="kc-top"><span class="kc-l">'+(cur?'오늘 쓴 돈':'하루 평균')+'</span><span class="kc-chip">'+(cur?tl.length+'건':Number(m.slice(5))+'월')+'</span></div>'+
     '<div class="kc-big num">'+won(cur?dayTotal(tl):Math.round(total/(days||1)))+'</div>'+
-    '<div class="kpace"><div class="kp-t"><span>'+(cur?'이번 달':ml(m))+' <b class="num">'+won(total)+'</b></span><span class="kp-d'+(pct>0?' up':pct<0?' down':'')+'">'+dtxt+'</span></div>'+
+    '<div class="kpace'+(pt>0?' tap':'')+(pt>0&&S.paceOpen?' open':'')+'"'+(pt>0?' data-act="pace" role="button" tabindex="0" aria-expanded="'+!!S.paceOpen+'"':'')+'><div class="kp-t"><span>'+(cur?'이번 달':ml(m))+' <b class="num">'+won(total)+'</b></span><span class="kp-d'+(pct>0?' up':pct<0?' down':'')+'">'+dtxt+'</span></div>'+
     '<div class="kp-bar" role="img" aria-label="'+(cur?'이번 달':ml(m))+' 지출 '+won(total)+(pt>0?', 지난달 '+won(pt):'')+'"><i style="width:'+Math.round(total/sc*100)+'%"></i>'+(pt>0?'<u style="left:'+Math.round(pt/sc*100)+'%"></u>':'')+'</div>'+
-    '<div class="kp-f"><span>'+(pt>0?'빨간 선 = 지난달 합계':'')+'</span><span class="num">'+(pt>0?won(pt):'')+'</span></div></div></div>'+
+    '<div class="kp-f"><span'+(pt>0?' class="lg"':'')+'>'+(pt>0?'<u></u>지난달에 쓴 전체 금액':'')+'</span><span class="num">'+(pt>0?won(pt):'')+'</span></div>'+
+    (pt>0&&S.paceOpen?'<div class="kp-det"><div>이번 달<b class="num">'+won(total)+'</b></div><div>지난달 전체<b class="num">'+won(pt)+'</b></div><div class="'+(total>=pt?'d up':'d down')+'">'+(total>=pt?'더 쓴 돈':'덜 쓴 돈')+'<b class="num">'+(total>=pt?'+':'−')+won(Math.abs(total-pt))+'</b></div></div>':'')+'</div></div>'+
     '<div class="sheet">'+(rows.length?'<button class="kchips" data-act="stats" aria-label="분류별 보기">'+chips+'<span class="kch more">분류별 보기 ›</span></button>':'')}
 function monthCardKt(m){
   var n=monthEntries(m).length;var info=monthInfo(m);var sums={},cnt={},max=0;
@@ -1903,6 +1909,7 @@ document.addEventListener('click',function(ev){
     if(ns!==B2.store){B2.store=ns;B2.rows.forEach(function(r){r.dup=bulkDup(r.it,ns);r.on=!r.dup});toast('등록할 매장을 '+storeName(ns)+'(으)로 바꿨어요')}
     if(B2.remember){try{localStorage.setItem('receipt-app.paystore',ns)}catch(x){}}
     B2.storeSheet=false;B2.pend=null;render()}}
+  else if(a==='pace'){S.paceOpen=!S.paceOpen;render()}
   else if(a==='krow'){var kc=b.getAttribute('data-c');S.statSel=(S.statSel&&S.statSel.m===S.month&&S.statSel.c===kc)?null:{m:S.month,c:kc};render()}
   else if(a==='kbar'){var kd=Number(b.getAttribute('data-d'));S.barSel=(S.barSel&&S.barSel.m===S.month&&S.barSel.d===kd)?null:{m:S.month,d:kd};render()}
   else if(a==='bulkdone'){S.dlg=null;bulkFlush();render()}
