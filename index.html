@@ -1008,7 +1008,7 @@ function vMonth(){
     '<div class="monthnav"><button class="iconbtn sm" data-act="prev" aria-label="이전 달">'+BACK+'</button><div class="title">'+ml(m)+'</div><button class="iconbtn sm" data-act="next" aria-label="다음 달">'+NEXT+'</button></div> <button class="iconbtn" data-act="search" aria-label="검색">'+SEARCH+'</button></div>'+
   '<div>'+storeBtn()+'</div>';
   return head+
-  '<div class="seg" role="tablist"><button role="tab" data-act="tab" data-t="spend" class="'+(S.tab!=='bank'?'on':'')+'" aria-selected="'+(S.tab!=='bank')+'">쓴 돈</button><button role="tab" data-act="tab" data-t="bank" class="'+(S.tab==='bank'?'on':'')+'" aria-selected="'+(S.tab==='bank')+'">통장</button></div>'+
+  '<div class="seg" role="tablist"><button role="tab" data-act="tab" data-t="spend" class="'+(S.tab!=='bank'?'on':'')+'" aria-selected="'+(S.tab!=='bank')+'">카드</button><button role="tab" data-act="tab" data-t="bank" class="'+(S.tab==='bank'?'on':'')+'" aria-selected="'+(S.tab==='bank')+'">통장</button></div>'+
   (S.tab==='bank'?bankHome(m):monthSpend(m,body,n));
 }
 function monthSpend(m,body,n){
