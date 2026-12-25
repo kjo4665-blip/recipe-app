@@ -440,6 +440,23 @@ body.hasact:is([data-view="home"]) .sheet{padding-bottom:calc(190px + env(safe-a
 .kc-bub:after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--dark)}
 .kc-hint{text-align:center;font-size:12px;font-weight:700;color:#8B95A1;margin-top:8px}
 .kc-bub{position:absolute;top:0;transform:translateX(-50%);background:var(--dark);color:var(--accent);border-radius:14px;padding:6px 12px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.navbar .nav.add,[data-theme="kt"] .navbar .nav.add{justify-self:center;width:72px;height:72px;min-height:72px;margin-top:-28px;border-radius:50%;background:var(--accent);color:var(--accent-ink,#2B2B2B);border:5px solid var(--bg,#fff);box-shadow:0 8px 20px rgba(0,0,0,.25);padding:0;gap:0;font-size:11px;font-weight:800;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .15s}
+[data-theme="kt"] .navbar .nav.add{border-color:#fff}
+.navbar .nav.add .plus{font-size:30px;line-height:1;font-weight:800;margin-top:-2px}
+.navbar .nav.add.open{transform:rotate(45deg)}.navbar .nav.add.open>span:last-child{display:none}
+.navbar .nav.add:disabled{opacity:.5}
+[data-theme="kt"] .navbar .nav.add:before{display:none}
+body.inopen .dock{background:none!important}
+.in-dim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:28}
+.in-sheet{position:fixed;left:0;right:0;bottom:0;z-index:29;max-width:460px;margin:0 auto;background:var(--surface);border-radius:28px 28px 0 0;padding:14px 18px calc(118px + env(safe-area-inset-bottom,0px))}
+.in-grab{width:38px;height:4px;background:#E2E5E9;border-radius:9px;margin:0 auto 14px}
+.in-sheet h2{font-size:18px;font-weight:800;margin-bottom:12px}
+.in-big{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--dark,#3A3A3A);color:var(--accent);border:0;border-radius:20px;padding:18px;font:800 18px var(--sans)}
+.in-big svg{width:30px;height:30px;flex:none}.in-big small{display:block;color:#fff;font-size:12px;font-weight:700;opacity:.85;margin-top:2px}
+.in-three{display:flex;gap:10px;margin-top:10px}
+.in-three button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--sunk,#F4F5F7);color:var(--ink);border:0;border-radius:18px;padding:14px 6px;font:inherit}
+.in-three b{font-size:13px;font-weight:800}.in-three small{font-size:11px;font-weight:700;color:var(--sub,#8B95A1)}.in-three svg{width:24px;height:24px}
+.in-hint{text-align:center;font-size:12px;font-weight:700;color:var(--sub,#8B95A1);margin-top:12px}
 .bd-ck{width:58px;height:58px;border-radius:50%;background:var(--accent,#FCCE2B);color:#2B2B2B;margin:0 auto -4px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800}
 .modal .box .bd-h{font-size:20px;font-weight:800;line-height:1.4}.bd-h b{background:var(--accent-soft,#FFF0B3);border-radius:8px;padding:0 6px}
 .bd-sum{background:rgba(0,0,0,.04);border-radius:18px;padding:4px 14px;text-align:left}
@@ -481,7 +498,7 @@ body[data-view="bulk"] #app{padding-bottom:190px}
 .actbar{display:flex;gap:8px;padding:10px 0 6px}
 .actbar .btn{min-height:54px;font-size:17px}
 .iconbtn.lg{width:54px;height:54px;flex:none;border-radius:14px}
-.navbar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:4px 0 10px}
+.navbar{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:4px 0 10px}
 .navbar .nav{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:58px;justify-content:center;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;color:var(--ink);font-size:13px;font-weight:800;box-shadow:0 2px 0 var(--line);transition:transform .08s}
 .navbar .nav:active{transform:translateY(2px);box-shadow:none}
 .navbar .nav.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 2px 0 rgba(0,0,0,.18)}
@@ -848,12 +865,17 @@ function homeRecent(m){
 function dockHtml(){
   var v=S.view;var tabs=['home','month','stats','backup'];if(tabs.indexOf(v)<0||!S.me||S.dlg&&S.dlg.type==='help'&&false)return '';
   var dis=!S.stores.length?' disabled':'';
-  var act=v==='home'?'<div class="actbar"><button class="btn primary" data-act="cam"'+dis+'>'+CAM+(NATIVE?' 영수증 스캔':' 영수증 찍기')+'</button>'+
-    (NATIVE?'<button class="iconbtn lg" data-act="camplain" aria-label="일반 카메라로 찍기"'+dis+'>'+CAM+'</button>':'')+
-    '<button class="iconbtn lg" data-act="alb" aria-label="앨범에서"'+dis+'>'+IMG+'</button><button class="iconbtn lg" data-act="manual" aria-label="직접 쓰기"'+dis+'>'+PEN+'</button></div>':'';
   var it=function(k,ic,l){return '<button class="nav'+(v===k?' on':'')+'" data-act="nav" data-v="'+k+'"'+(v===k?' aria-current="page"':'')+'>'+ic+'<span>'+l+'</span></button>'};
-  return '<div class="dock"><div class="dockin">'+act+'<nav class="navbar" aria-label="메뉴">'+
-    it('home',NI_HOME,'홈')+it('month',NI_LIST,'내역')+it('stats',NI_CHART,'통계')+it('backup',NI_SET,'설정')+'</nav></div></div>'}
+  var add='<button class="nav add'+(S.inputOpen?' open':'')+'" data-act="inputmenu" aria-label="영수증 입력"'+(NATIVE?' title="길게 누르면 바로 스캔"':'')+dis+'><span class="plus" aria-hidden="true">＋</span><span>입력</span></button>';
+  return '<div class="dock"><div class="dockin"><nav class="navbar" aria-label="메뉴">'+
+    it('home',NI_HOME,'홈')+it('month',NI_LIST,'내역')+add+it('stats',NI_CHART,'통계')+it('backup',NI_SET,'설정')+'</nav></div></div>'}
+function inputSheetHtml(){
+  if(!S.inputOpen)return '';
+  return '<div class="in-dim" data-act="inputclose"></div><div class="in-sheet" role="dialog" aria-label="영수증 입력"><div class="in-grab"></div><h2>영수증 입력</h2>'+
+    '<button type="button" class="in-big" data-act="cam">'+CAM+'<span>'+(NATIVE?'영수증 스캔':'영수증 찍기')+'<small>'+(NATIVE?'테두리를 자동으로 잘라줘요':'사진을 찍어 바로 읽어요')+'</small></span></button>'+
+    '<div class="in-three">'+(NATIVE?'<button type="button" data-act="camplain">'+CAM+'<b>일반 카메라</b><small>바로 찍기</small></button>':'')+
+    '<button type="button" data-act="alb">'+IMG+'<b>앨범</b><small>사진 고르기</small></button><button type="button" data-act="manual">'+PEN+'<b>직접 쓰기</b><small>금액만 입력</small></button></div>'+
+    (NATIVE?'<div class="in-hint">입력 버튼을 길게 누르면 바로 스캔돼요</div>':'')+'</div>'}
 function bankItem(e){
   var inn=e.kind==='in';var sub=[inn?'입금':'출금'];if(e.card)sub.push(esc(e.card));if(S.store==='all')sub.push(esc(storeName(e.store)));if(e.by)sub.push('<span class="by">'+esc(e.by)+'</span>');
   return '<button class="item" data-act="open" data-id="'+esc(e.id)+'"><div class="ilead"><span class="bkic '+(inn?'in':'out')+'" aria-hidden="true">'+(inn?'↙':'↗')+'</span>'+
@@ -1330,8 +1352,8 @@ function render(){
   if(S.undo&&S.undo.bulk&&!S.afterBack&&!(S.dlg&&S.dlg.type==='bulkDone')){var bu=S.undo;S.undo=null;bu.bulk.items.forEach(function(it){try{payCall('remove',{id:it.id}).catch(function(){})}catch(x){}})}
   var v=S.view;
   var h=v==='login'?vLogin():v==='loading'?vLoading():v==='noaccess'?vNoAccess():v==='busy'?vBusy():v==='result'?vResult():v==='batch'?vBatch():v==='month'?vMonth():v==='staff'?vStaff():v==='confirm'?vConfirm():v==='bulk'?vBulk():v==='stats'?vStats():v==='backup'?vBackup():v==='cats'?vCats():v==='search'?vSearch():vHome();
-  var dk=dockHtml();h+=dk+dlgHtml()+undoHtml();
-  document.body.setAttribute('data-view',S.view);document.body.classList.toggle('hasdock',!!dk);document.body.classList.toggle('hasact',S.view==='home'&&!!dk);
+  var dk=dockHtml();if(!dk)S.inputOpen=false;h+=dk+inputSheetHtml()+dlgHtml()+undoHtml();
+  document.body.setAttribute('data-view',S.view);document.body.classList.toggle('hasdock',!!dk);document.body.classList.toggle('hasact',false);document.body.classList.toggle('inopen',!!S.inputOpen);
   $('#app').innerHTML=h;
   var fi=$('.dlginput');if(fi&&S.dlg&&!S.dlg.focused){S.dlg.focused=true;fi.focus()}
 }
@@ -1349,8 +1371,9 @@ window.addEventListener('popstate',function(ev){
   if(S.exiting)return;
   if(st.v==='root'){S.view='home';S.dlg={type:'exit'};render();return}
   if(S.queue&&st.v!=='confirm'){S.queue=null;S.qi=0;toast('저장하지 않고 나왔어요')}
-  S.dlg=null;S.view=st.v;if(st.cur)S.cur=st.cur;if(st.month)S.month=st.month;S.copyText='';S.err=S.pendingErr||'';S.pendingErr='';render();if(S.afterBack){var af=S.afterBack;S.afterBack=null;af()}});
+  S.inputOpen=false;S.dlg=null;S.view=st.v;if(st.cur)S.cur=st.cur;if(st.month)S.month=st.month;S.copyText='';S.err=S.pendingErr||'';S.pendingErr='';render();if(S.afterBack){var af=S.afterBack;S.afterBack=null;af()}});
 window.__appBack=function(){
+  if(S.inputOpen){S.inputOpen=false;render();return true}
   if(S.dlg&&S.dlg.type==='exit'){S.dlg=null;history.pushState({v:'home'},'');render();return true}
   if(!S.started||!S.me)return false;
   if(S.dlg){S.dlg=null;history.pushState({v:S.view==='home'?'home':S.view},'');render();return true}
@@ -1834,9 +1857,19 @@ sb.auth.onAuthStateChange(function(ev,session){
 });
 
 /* ---------- events ---------- */
+var lpT=null,lpUntil=0;
+function lpStart(ev){if(!NATIVE||!ev.target.closest)return;var b=ev.target.closest('[data-act="inputmenu"]');if(!b||b.disabled)return;
+  clearTimeout(lpT);lpT=setTimeout(function(){lpUntil=Date.now()+900;S.inputOpen=false;try{if(navigator.vibrate)navigator.vibrate(30)}catch(x){}render();startScan()},550)}
+function lpEnd(){clearTimeout(lpT)}
+['touchstart','mousedown'].forEach(function(n){document.addEventListener(n,lpStart,{passive:true})});
+['touchend','touchmove','touchcancel','mouseup','mouseleave','dragstart'].forEach(function(n){document.addEventListener(n,lpEnd,{passive:true})});
+document.addEventListener('contextmenu',function(ev){if(ev.target.closest&&ev.target.closest('[data-act="inputmenu"]'))ev.preventDefault()});
 document.addEventListener('click',function(ev){
   var b=ev.target.closest('[data-act]');if(!b)return;var a=b.getAttribute('data-act');var id=b.getAttribute('data-id');
   if(a==='noop')return;
+  if(a==='inputmenu'){if(Date.now()<lpUntil||b.disabled)return;S.inputOpen=!S.inputOpen;render();return}
+  if(a==='inputclose'){S.inputOpen=false;render();return}
+  if(S.inputOpen&&(a==='cam'||a==='camplain'||a==='alb'||a==='manual')){S.inputOpen=false;render()}
   if(a==='dlgclose'){if(b.classList.contains('modal')&&ev.target!==b)return;closeDlg();return}
   if(a==='cam'){if(NATIVE)startScan();else $('#f-cam').click()}
   else if(a==='camplain')$('#f-cam').click();
@@ -1930,7 +1963,7 @@ document.addEventListener('click',function(ev){
   else if(a==='paycancel-no'){var dn=S.dlg;S.dlg=null;payRemove(dn.it.id);if((S.payItems||[]).length)openPay();else render()}
   else if(a==='pickcat'){var te=editTarget();if(!te)return;te.category=b.getAttribute('data-cat');
     $$('.cats .cat').forEach(function(x){var on=x.getAttribute('data-cat')===te.category;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});afterEdit(te)}
-  else if(a==='nav'){var tv=b.getAttribute('data-v');if(tv===S.view){window.scrollTo(0,0);return}
+  else if(a==='nav'){S.inputOpen=false;var tv=b.getAttribute('data-v');if(tv===S.view){window.scrollTo(0,0);return}
     if(tv==='home'){goBack();return}
     if(tv==='month')S.copyText='';
     if(S.view==='home')go(tv);else{S.exiting=false;S.dlg=null;S.view=tv;history.replaceState(snap(),'');render();window.scrollTo(0,0)}}
