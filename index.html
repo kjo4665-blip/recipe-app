@@ -364,6 +364,29 @@ body.hasact:is([data-view="home"]) .sheet{padding-bottom:calc(190px + env(safe-a
 [data-theme="kt"] body[data-view="stats"] .kb{height:10px}[data-theme="kt"] body[data-view="stats"] .kb2{height:6px;margin-top:4px}
 [data-theme="kt"] body[data-view="stats"] .kb i,[data-theme="kt"] body[data-view="stats"] .kb2 i{display:block;height:100%;border-radius:9px;min-width:0}
 [data-theme="kt"] body[data-view="stats"] .kb i{background:#2B2B2B;min-width:6px}[data-theme="kt"] body[data-view="stats"] .kb2 i{background:#B8BEC8}
+.bk-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.bk-tabs button{flex:none;border:0;border-radius:99px;padding:8px 14px;min-height:38px;background:var(--surface);color:var(--sub);font-weight:800;font-size:13.5px;border:1px solid var(--line)}
+.bk-tabs button.on{background:var(--ink);color:var(--accent);border-color:var(--ink)}
+.bk-all{display:flex;justify-content:space-between;align-items:center;padding:0 4px}
+.bk-allbtn{display:flex;align-items:center;gap:10px;border:0;background:none;font-weight:800;font-size:14px;color:var(--ink);min-height:40px;padding:0}
+.bk-row{display:flex;align-items:center;gap:11px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r2,14px);padding:12px 13px}
+.bk-row.off{opacity:.62}
+.bk-cb{width:24px;height:24px;min-height:0;border-radius:8px;border:2px solid var(--line);background:var(--surface);flex:none;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;padding:0;color:var(--accent-ink)}
+.bk-cb.on{background:var(--accent);border-color:var(--accent)}
+.bk-main{flex:1;min-width:0}.bk-nm{font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-meta{font-size:12.5px;color:var(--sub);font-weight:600;margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.bk-chip{border:0;border-radius:9px;padding:2px 9px;min-height:28px;background:var(--sunk);color:var(--ink);font-weight:800;font-size:12.5px}
+.bk-chip.lg{min-height:42px;padding:0 15px;font-size:14px}.bk-chip.on{background:var(--accent);color:var(--accent-ink)}
+.bk-tag{border-radius:8px;padding:2px 8px;font-size:11.5px;font-weight:800;background:var(--warn-soft,#FFF0DC);color:var(--warn,#B35400)}.bk-tag.in{background:var(--ok-soft,#E3F6E7);color:var(--ok,#2B8A3E)}
+.bk-amt{font-weight:800;font-size:15px;white-space:nowrap}
+.bk-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:460px;margin:0 auto;background:var(--surface);padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.12)}
+.bk-sum span:first-child{white-space:nowrap}.bk-sum span:last-child{text-align:right}
+.bk-sum{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:800;color:var(--sub);margin-bottom:10px}
+.bk-dim{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:40}
+.bk-pick{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:460px;margin:0 auto;background:var(--surface);border-radius:28px 28px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px))}
+.bk-cats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.bk-same{display:flex;align-items:center;gap:10px;width:100%;border:0;background:var(--accent-soft);border-radius:14px;padding:12px 14px;font-weight:800;font-size:13.5px;text-align:left;color:var(--ink)}
+body[data-view="bulk"] #app{padding-bottom:190px}
 [hidden]{display:none!important}
 .hbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .hbar .storebtn{flex:0 1 auto;min-width:0}
@@ -1188,7 +1211,7 @@ function undoHtml(){
   return '<div id="undobar" role="status"><span>'+esc(S.undo.msg)+'</span><button data-act="undo">되돌리기</button></div>'}
 function render(){
   var v=S.view;
-  var h=v==='login'?vLogin():v==='loading'?vLoading():v==='noaccess'?vNoAccess():v==='busy'?vBusy():v==='result'?vResult():v==='batch'?vBatch():v==='month'?vMonth():v==='staff'?vStaff():v==='confirm'?vConfirm():v==='stats'?vStats():v==='backup'?vBackup():v==='cats'?vCats():v==='search'?vSearch():vHome();
+  var h=v==='login'?vLogin():v==='loading'?vLoading():v==='noaccess'?vNoAccess():v==='busy'?vBusy():v==='result'?vResult():v==='batch'?vBatch():v==='month'?vMonth():v==='staff'?vStaff():v==='confirm'?vConfirm():v==='bulk'?vBulk():v==='stats'?vStats():v==='backup'?vBackup():v==='cats'?vCats():v==='search'?vSearch():vHome();
   var dk=dockHtml();h+=dk+dlgHtml()+undoHtml();
   document.body.setAttribute('data-view',S.view);document.body.classList.toggle('hasdock',!!dk);document.body.classList.toggle('hasact',S.view==='home'&&!!dk);
   $('#app').innerHTML=h;
@@ -1222,6 +1245,7 @@ function exitApp(){
 
 /* ---------- delete with undo ---------- */
 function softDelete(ids,msg){
+  bulkFlush();
   var now=new Date().toISOString();
   ids.forEach(function(id){var e=byId(id);if(!e)return;clearTimeout(qTimers[id]);e.deleted=true;e.deletedAt=now});
   persist();
@@ -1230,7 +1254,7 @@ function softDelete(ids,msg){
   softDelete._t=setTimeout(function(){S.undo=null;render()},7000);
 }
 function undoDelete(){
-  var u=S.undo;if(!u)return;clearTimeout(softDelete._t);S.undo=null;
+  var u=S.undo;if(!u)return;if(u.bulk){undoBulk(u);return}clearTimeout(softDelete._t);S.undo=null;
   u.ids.forEach(function(id){var e=byId(id);if(e){e.deleted=false;e.deletedAt=null}});persist();
   sb.from('receipts').update({deleted_at:null}).in('id',u.ids).then(function(r){if(r.error)toast('되돌리지 못했어요. 인터넷을 확인해 주세요');else toast('되돌렸어요')});
   render();
@@ -1472,6 +1496,92 @@ function openPay(startId){
     return{id:newId(),date:it.date,item:it.install?it.install+' 할부':'',place:it.place||'',category:guessCat(it.place),amount:it.amount,
     store:payStore(),manual:true,fromPay:true,payId:it.id,pay:'카드',card:((it.company||'')+(it.card?' ****-'+it.card:'')).trim()}});
   S.qi=0;S.saved=0;S.fails=[];S.savedMonths=[];go('confirm')}
+
+/* ---------- 결제·통장 알림 한 번에 보기·등록 ---------- */
+function payDraft(it){
+  if(it.kind==='deposit'||it.kind==='withdraw')return{id:newId(),date:it.date,item:'',place:it.place||'',category:'기타',amount:it.amount,store:payStore(),manual:true,fromPay:true,payId:it.id,
+    kind:it.kind==='deposit'?'in':'out',pay:'계좌이체',card:((it.company||'')+' '+(it.card||'')).trim()};
+  return{id:newId(),date:it.date,item:it.install?it.install+' 할부':'',place:it.place||'',category:guessCat(it.place),amount:it.amount,
+    store:payStore(),manual:true,fromPay:true,payId:it.id,pay:'카드',card:((it.company||'')+(it.card?' ****-'+it.card:'')).trim()}}
+function openBulk(){
+  var items=(S.payItems||[]).slice();
+  var ap=items.filter(function(x){return x.kind!=='cancel'});
+  if(items.length<2||!ap.length){openPay();return}
+  if(!S.stores.length){toast('매장이 없어 추가할 수 없어요');return}
+  S.bulk={tab:'all',catFor:null,same:true,
+    rows:ap.map(function(it){var dup=!!payMatch(it);return{it:it,d:payDraft(it),dup:dup,on:!dup}}),
+    cancels:items.filter(function(x){return x.kind==='cancel'})};
+  go('bulk')}
+function bulkVisible(B){return B.rows.map(function(r,i){r.i=i;return r}).filter(function(r){
+  return B.tab==='all'||(B.tab==='card'&&!isBank(r.d))||(B.tab==='bank'&&isBank(r.d))})}
+function vBulk(){
+  var B=S.bulk;if(!B)return vHome();
+  var rows=B.rows;var nc=0,nb=0;rows.forEach(function(r){if(isBank(r.d))nb++;else nc++});
+  var tabs=[['all','전체 '+rows.length],['card','카드 '+nc],['bank','통장 '+nb]];if(B.cancels.length)tabs.push(['cancel','취소 '+B.cancels.length]);
+  var vis=B.tab==='cancel'?[]:bulkVisible(B);
+  var sp=0,si=0,so=0,sn=0;rows.forEach(function(r){if(!r.on)return;sn++;if(r.d.kind==='in')si+=r.d.amount;else if(r.d.kind==='out')so+=r.d.amount;else sp+=r.d.amount});
+  var allOn=vis.length&&vis.every(function(r){return r.on});
+  var list=vis.map(function(r){var d=r.d;var bank=isBank(d);
+    var meta=[md(d.date)];if(d.card)meta.push(esc(d.card));
+    var nm=esc(d.place||d.item||(bank?(d.kind==='in'?'입금':'출금'):'결제'));
+    var amt=(bank?(d.kind==='in'?'+':'−'):'')+won(d.amount);
+    return '<div class="bk-row'+(r.on?'':' off')+'"><button type="button" class="bk-cb'+(r.on?' on':'')+'" data-act="bulktog" data-i="'+r.i+'" role="checkbox" aria-checked="'+r.on+'" aria-label="'+nm+' 선택">'+(r.on?'✓':'')+'</button>'+
+      '<div class="bk-main"><div class="bk-nm">'+nm+'</div><div class="bk-meta">'+meta.join(' · ')+
+      (bank?'<span class="bk-tag in">'+(d.kind==='in'?'입금':'출금')+'</span>':'<button type="button" class="bk-chip" data-act="bulkcat" data-i="'+r.i+'">'+esc(normCat(d.category))+' ▾</button>')+
+      (r.dup?'<span class="bk-tag">이미 등록된 것 같아요</span>':'')+'</div></div><div class="bk-amt num">'+amt+'</div></div>'}).join('');
+  var canc=B.tab==='cancel'?'<div class="note">취소된 결제예요. 맞는 기록이 있으면 지울지 한 건씩 물어봐요.</div>'+B.cancels.map(function(c){
+    return '<div class="bk-row"><div class="bk-main"><div class="bk-nm">'+esc(c.place||'결제 취소')+'</div><div class="bk-meta">'+md(c.date)+(c.card?' · '+esc(c.card):'')+'<span class="bk-tag">취소</span></div></div><div class="bk-amt num">−'+won(c.amount)+'</div>'+
+      '<button type="button" class="bk-chip" data-act="bulkcancel" data-id="'+esc(c.id)+'">확인 ›</button></div>'}).join(''):'';
+  var sheet='';
+  if(B.catFor!=null&&rows[B.catFor]){var cr=rows[B.catFor];var cp=cr.d.place;
+    var same=cp?rows.filter(function(r){return r.d.place===cp&&!isBank(r.d)}).length:0;
+    sheet='<div class="bk-dim" data-act="bulkcatclose"></div><div class="bk-pick" role="dialog" aria-label="분류 바꾸기"><h2 style="font-size:17px">'+esc(cp||cr.d.item||'결제')+' 분류</h2>'+
+      '<div class="sub" style="font-size:13px;margin-top:2px">지금 '+esc(normCat(cr.d.category))+' · '+md(cr.d.date)+' '+won(cr.d.amount)+'</div>'+
+      '<div class="bk-cats">'+cats().map(function(c){return '<button type="button" class="bk-chip lg'+(normCat(cr.d.category)===c[0]?' on':'')+'" data-act="bulkpick" data-cat="'+esc(c[0])+'">'+esc(c[0])+'</button>'}).join('')+'</div>'+
+      (same>1?'<button type="button" class="bk-same'+(B.same?' on':'')+'" data-act="bulksame"><span class="bk-cb'+(B.same?' on':'')+'">'+(B.same?'✓':'')+'</span>이 가게 '+same+'건 모두 같은 분류로 바꾸기</button>':'')+'</div>'}
+  return ''+
+  '<div class="top"><button class="iconbtn" data-act="home" aria-label="돌아가기">'+BACK+'</button><div class="title">확인 대기 '+(rows.length+B.cancels.length)+'건</div><div style="width:44px"></div></div>'+
+  '<div class="bk-tabs" role="tablist">'+tabs.map(function(t){return '<button type="button" class="'+(B.tab===t[0]?'on':'')+'" data-act="bulktab" data-t="'+t[0]+'" role="tab" aria-selected="'+(B.tab===t[0])+'">'+t[1]+'</button>'}).join('')+'</div>'+
+  (B.tab==='cancel'?canc:
+    (vis.length?'<div class="bk-all"><button type="button" class="bk-allbtn" data-act="bulkall"><span class="bk-cb'+(allOn?' on':'')+'">'+(allOn?'✓':'')+'</span>'+(allOn?'전체 해제':'전체 선택')+' ('+vis.length+')</button><button type="button" class="link" data-act="bulkone" style="min-height:0;padding:0">한 건씩 확인 ›</button></div>'+list:'<div class="empty">이 구분에는 대기 건이 없어요.</div>'))+
+  '<div class="bk-bar"><div class="bk-sum"><span>선택 '+sn+'건</span><span class="num">'+(sp?'지출 '+won(sp):'')+(si?(sp?' · ':'')+'입금 '+won(si):'')+(so?((sp||si)?' · ':'')+'출금 '+won(so):'')+'</span></div>'+
+  '<button class="btn primary" data-act="bulksave"'+(sn?'':' disabled')+'>'+(sn?sn+'건 한 번에 등록하기':'등록할 건을 선택해 주세요')+'</button>'+
+  (sn<rows.length?'<div class="fname" style="text-align:center;margin-top:8px">체크 안 한 '+(rows.length-sn)+'건은 대기에 남아요</div>':'')+'</div>'+sheet}
+function bulkRegister(){
+  var B=S.bulk;if(!B)return;var sel=B.rows.filter(function(r){return r.on});
+  if(!sel.length){toast('등록할 건을 선택해 주세요');return}
+  bulkFlush();
+  var list=[],items=[],months=[],skipped=0;
+  sel.forEach(function(r){var d=r.d;
+    if(!(d.amount>0)||!/^\d{4}-\d{2}-\d{2}$/.test(d.date)){skipped++;return}
+    var e={id:d.id,date:d.date,item:(d.item||'').trim()||(d.place||'').trim()||normCat(d.category),place:(d.place||'').trim(),category:normCat(d.category),
+      amount:d.amount,check:false,at:Date.now(),store:d.store,uid:S.uid,by:(S.me&&S.me.role==='staff')?S.me.name:'',
+      pay:d.pay||'미확인',card:(d.pay==='카드'||isBank(d))?(d.card||'').trim():'',photo:'',kind:isBank(d)?d.kind:'spend'};
+    if(isBank(e)){e.item=(d.item||'').trim();e.category='기타';e.pay='계좌이체'}
+    S.entries.push(e);list.push(e);items.push(r.it);
+    if(months.indexOf(e.date.slice(0,7))<0)months.push(e.date.slice(0,7))});
+  if(!list.length){toast('등록할 수 있는 건이 없어요');return}
+  persist();
+  sb.from('receipts').upsert(list.map(toRow)).then(function(r){
+    if(r.error){toast('서버 저장에 실패했어요. 인터넷을 확인해 주세요')}else{list.forEach(function(e){e.synced=true});persist()}});
+  var gone={};items.forEach(function(x){gone[x.id]=1});
+  S.payItems=(S.payItems||[]).filter(function(x){return !gone[x.id]});
+  clearTimeout(softDelete._t);
+  S.undo={ids:list.map(function(e){return e.id}),msg:list.length+'건 등록했어요',bulk:{items:items}};
+  softDelete._t=setTimeout(bulkFlush,10000);
+  S.bulk=null;
+  var other=months.filter(function(m){return m!==S.month});
+  history.back();
+  toast(list.length+'건 등록했어요'+(skipped?' · '+skipped+'건은 금액·날짜가 맞지 않아 건너뛰었어요':'')+(other.length?' · '+other.map(ml).join(', ')+'에 들어갔어요':''))}
+function bulkFlush(){
+  var u=S.undo;if(!u||!u.bulk)return;clearTimeout(softDelete._t);S.undo=null;
+  u.bulk.items.forEach(function(it){try{payCall('remove',{id:it.id}).catch(function(){})}catch(x){}});
+  if(S.view==='home')render()}
+function undoBulk(u){
+  clearTimeout(softDelete._t);S.undo=null;var now=new Date().toISOString();
+  u.ids.forEach(function(id){var e=byId(id);if(!e)return;clearTimeout(qTimers[id]);e.deleted=true;e.deletedAt=now});persist();
+  sb.from('receipts').update({deleted_at:now}).in('id',u.ids).then(function(r){if(r.error)toast('되돌리지 못했어요. 인터넷을 확인해 주세요');else toast(u.ids.length+'건 등록을 되돌렸어요')});
+  S.payItems=(S.payItems||[]).concat(u.bulk.items);render()}
 function saveWhere(blob){return NATIVE?((blob.type||'').indexOf('image/')===0?'사진/오늘얼마 폴더':'다운로드/오늘얼마 폴더'):'다운로드 폴더'}
 function downloadBlob(blob,name){
   if(NATIVE){
@@ -1657,7 +1767,18 @@ document.addEventListener('click',function(ev){
   else if(a==='savedraft')saveDraft();
   else if(a==='skipdraft'){var sd=curDraft();if(sd&&sd.payId)payRemove(sd.payId);nextDraft()}
   else if(a==='attachphoto')attachPhoto();
-  else if(a==='payqueue')openPay();
+  else if(a==='bulktog'){var bi=S.bulk&&S.bulk.rows[Number(b.getAttribute('data-i'))];if(bi){bi.on=!bi.on;render()}}
+  else if(a==='bulkall'){var B2=S.bulk;if(B2){var v2=bulkVisible(B2);var on2=!v2.every(function(r){return r.on});v2.forEach(function(r){r.on=on2});render()}}
+  else if(a==='bulktab'){if(S.bulk){S.bulk.tab=b.getAttribute('data-t');render();window.scrollTo(0,0)}}
+  else if(a==='bulkcat'){if(S.bulk){S.bulk.catFor=Number(b.getAttribute('data-i'));S.bulk.same=true;render()}}
+  else if(a==='bulkcatclose'){if(S.bulk){S.bulk.catFor=null;render()}}
+  else if(a==='bulksame'){if(S.bulk){S.bulk.same=!S.bulk.same;render()}}
+  else if(a==='bulkpick'){var B3=S.bulk;if(B3&&B3.rows[B3.catFor]){var cr=B3.rows[B3.catFor],cat=b.getAttribute('data-cat'),pl=cr.d.place;
+    cr.d.category=cat;if(B3.same&&pl)B3.rows.forEach(function(r){if(r.d.place===pl&&!isBank(r.d))r.d.category=cat});B3.catFor=null;render()}}
+  else if(a==='bulksave')bulkRegister();
+  else if(a==='bulkone'){S.bulk=null;openPay()}
+  else if(a==='bulkcancel'){openPay(id)}
+  else if(a==='payqueue')openBulk();
   else if(a==='paysms'||a==='paynotif'){var on=b.getAttribute('data-on')==='1';
     payCall(a==='paysms'?'setSms':'setNotif',{on:on}).then(function(s){S.payStatus=s;render();if(on&&a==='paysms'&&!s.smsPerm)toast('문자 권한이 허용되지 않았어요. 아래 안내를 확인해 주세요')}).catch(function(err){toast('설정을 바꾸지 못했어요')})}
   else if(a==='payappinfo'){payCall('openAppInfo').catch(function(){})}
