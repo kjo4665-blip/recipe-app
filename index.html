@@ -354,7 +354,16 @@ body.hasact:is([data-view="home"]) .sheet{padding-bottom:calc(190px + env(safe-a
 [data-theme="kt"] body[data-view="stats"] .kleg{display:flex;gap:20px;font-size:14px;font-weight:700;color:#292929;margin:4px 0 2px}
 [data-theme="kt"] body[data-view="stats"] .kleg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
 [data-theme="kt"] body[data-view="stats"] .kleg .k1{background:#2B2B2B}[data-theme="kt"] body[data-view="stats"] .kleg .k2{background:#B8BEC8}
-[data-theme="kt"] body[data-view="stats"] .krow{padding:11px 0}
+[data-theme="kt"] body[data-view="stats"] .krow{padding:11px 10px;margin:0 -10px;border-radius:16px;cursor:pointer}
+[data-theme="kt"] body[data-view="stats"] .krow.sel{background:#FFF9E0}
+[data-theme="kt"] body[data-view="stats"] .krow.sel .kb,[data-theme="kt"] body[data-view="stats"] .krow.sel .kb2{background:#fff}
+[data-theme="kt"] body[data-view="stats"] .khint{font-size:12px;font-weight:700;color:#8B95A1;margin:0 0 2px}
+[data-theme="kt"] body[data-view="stats"] .kdet{display:flex;gap:8px;margin-top:10px}
+[data-theme="kt"] body[data-view="stats"] .kdet>div{flex:1;background:#fff;border-radius:12px;padding:8px 10px;font-size:12.5px;font-weight:700;color:#4E5968;line-height:1.5}
+[data-theme="kt"] body[data-view="stats"] .kdet i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+[data-theme="kt"] body[data-view="stats"] .kdet .k1{background:#2B2B2B}[data-theme="kt"] body[data-view="stats"] .kdet .k2{background:#B8BEC8}
+[data-theme="kt"] body[data-view="stats"] .kdet b{display:block;font-size:16px;font-weight:800;color:#2B2B2B}
+[data-theme="kt"] body[data-view="stats"] .kdet span{color:#8B95A1}
 [data-theme="kt"] body[data-view="stats"] .kh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px}
 [data-theme="kt"] body[data-view="stats"] .kn{font-weight:800;font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 [data-theme="kt"] body[data-view="stats"] .kno{display:inline-block;min-width:22px;color:#8B95A1}
@@ -997,18 +1006,22 @@ function vStatsKt(){
   var ra=catSums(a),rb=catSums(b);var mb={},ma={};rb.forEach(function(r){mb[r.cat]=r.sum});ra.forEach(function(r){ma[r.cat]=r.sum});
   var cs=ra.map(function(r){return r.cat});rb.forEach(function(r){if(cs.indexOf(r.cat)<0)cs.push(r.cat)});
   var mx=1;cs.forEach(function(c){mx=Math.max(mx,ma[c]||0,mb[c]||0)});
+  var ca={},cb={};a.forEach(function(e){var c=normCat(e.category);ca[c]=(ca[c]||0)+1});b.forEach(function(e){var c=normCat(e.category);cb[c]=(cb[c]||0)+1});
+  var sel=S.statSel&&S.statSel.m===m?S.statSel.c:null;
   var diff=ta-tb;
   var chip=!tb?'<span class="kd">지난달 기록이 없어요</span>':diff===0?'<span class="kd">지난달과 같아요</span>':
     '<span class="kd"><b class="'+(diff>0?'up':'down')+'">'+(diff>0?'▲ ':'▼ ')+won(Math.abs(diff))+(diff>0?' 더':' 덜')+'</b><span>지난달 '+won(tb)+'</span></span>';
   var rows=cs.map(function(c,i){var x=ma[c]||0,y=mb[c]||0,d=x-y;
-    return '<div class="krow"><div class="kh"><span class="kn"><b class="kno">'+(i+1)+'</b>'+esc(c)+'</span><span class="num ka">'+won(x)+(y||x?' <span class="'+(d>0?'up':d<0?'down':'sub')+'">'+(d>0?'▲':d<0?'▼':'')+(d?won(Math.abs(d)).replace('₩',''):'')+'</span>':'')+'</span></div>'+
-      '<div class="kb"><i style="width:'+Math.round(x/mx*100)+'%"></i></div><div class="kb2"><i style="width:'+Math.round(y/mx*100)+'%"></i></div></div>'}).join('');
+    var on=sel===c;
+    return '<div class="krow'+(on?' sel':'')+'" data-act="krow" data-c="'+esc(c)+'" role="button" tabindex="0" aria-expanded="'+on+'"><div class="kh"><span class="kn"><b class="kno">'+(i+1)+'</b>'+esc(c)+'</span><span class="num ka">'+won(x)+(y||x?' <span class="'+(d>0?'up':d<0?'down':'sub')+'">'+(d>0?'▲':d<0?'▼':'')+(d?won(Math.abs(d)).replace('₩',''):'')+'</span>':'')+'</span></div>'+
+      '<div class="kb"><i style="width:'+Math.round(x/mx*100)+'%"></i></div><div class="kb2"><i style="width:'+Math.round(y/mx*100)+'%"></i></div>'+
+      (on?'<div class="kdet"><div><i class="k1"></i>이번 달 <b class="num">'+won(x)+'</b><span>'+(ca[c]||0)+'건</span></div><div><i class="k2"></i>지난달 <b class="num">'+won(y)+'</b><span>'+(cb[c]||0)+'건</span></div></div>':'')+'</div>'}).join('');
   return ''+
   '<div class="top"><div style="width:44px"></div><div class="title">통계</div><div style="width:44px"></div></div>'+
   '<div>'+storeBtn()+'</div>'+
   '<div class="ktmonth"><span class="kml">'+ml(m)+'</span><span class="ktnav"><button class="iconbtn sm" data-act="prev" aria-label="이전 달">'+BACK+'</button><button class="iconbtn sm" data-act="next" aria-label="다음 달">'+NEXT+'</button></span></div>'+
   '<div class="ktcard"><div class="kl">'+Number(m.slice(5))+'월 쓴 돈</div><div class="big num">'+won(ta)+'</div>'+chip+'<div class="km">영수증 '+a.length+'건 · 지난달 '+b.length+'건</div></div>'+
-  '<div class="sheet">'+(cs.length?'<div class="kleg"><span><i class="k1"></i>이번 달</span><span><i class="k2"></i>지난달</span></div>'+rows:'<div class="empty">두 달 모두 기록이 없어요.</div>')+'</div>'}
+  '<div class="sheet">'+(cs.length?'<div class="kleg"><span><i class="k1"></i>이번 달</span><span><i class="k2"></i>지난달</span></div><div class="khint">분류를 누르면 이번 달·지난달 금액이 보여요</div>'+rows:'<div class="empty">두 달 모두 기록이 없어요.</div>')+'</div>'}
 function vStats(){
   if(curTheme()==='kt')return vStatsKt();
   var m=S.month,pm=prevMonth(m);var a=monthEntries(m),b=monthEntries(pm);var ta=dayTotal(a),tb=dayTotal(b);
@@ -1890,6 +1903,7 @@ document.addEventListener('click',function(ev){
     if(ns!==B2.store){B2.store=ns;B2.rows.forEach(function(r){r.dup=bulkDup(r.it,ns);r.on=!r.dup});toast('등록할 매장을 '+storeName(ns)+'(으)로 바꿨어요')}
     if(B2.remember){try{localStorage.setItem('receipt-app.paystore',ns)}catch(x){}}
     B2.storeSheet=false;B2.pend=null;render()}}
+  else if(a==='krow'){var kc=b.getAttribute('data-c');S.statSel=(S.statSel&&S.statSel.m===S.month&&S.statSel.c===kc)?null:{m:S.month,c:kc};render()}
   else if(a==='kbar'){var kd=Number(b.getAttribute('data-d'));S.barSel=(S.barSel&&S.barSel.m===S.month&&S.barSel.d===kd)?null:{m:S.month,d:kd};render()}
   else if(a==='bulkdone'){S.dlg=null;bulkFlush();render()}
   else if(a==='bulkundo'){var ub=S.undo;S.dlg=null;if(ub&&ub.bulk)undoBulk(ub);else render()}
