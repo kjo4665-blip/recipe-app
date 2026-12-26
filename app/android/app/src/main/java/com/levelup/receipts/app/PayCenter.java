@@ -35,24 +35,31 @@ public final class PayCenter {
     static synchronized void handle(Context ctx, String text, String source) { handle(ctx, text, source, ""); }
 
     static synchronized void handle(Context ctx, String text, String source, String pkg) {
+        handle(ctx, text, source, pkg, System.currentTimeMillis(), false);
+    }
+
+    /** at = 알림·문자를 받은 시각. 새 항목을 만들었으면 true. */
+    static synchronized boolean handle(Context ctx, String text, String source, String pkg, long at, boolean quiet) {
         SharedPreferences p = prefs(ctx);
-        if ("sms".equals(source) && !p.getBoolean("sms_on", false)) return;
-        if ("notif".equals(source) && !p.getBoolean("notif_on", false)) return;
-        PayParser.Info i = PayParser.parse(text, java.util.Calendar.getInstance(), pkg);
-        if (i == null) return;
+        if ("sms".equals(source) && !p.getBoolean("sms_on", false)) return false;
+        if ("notif".equals(source) && !p.getBoolean("notif_on", false)) return false;
+        java.util.Calendar when = java.util.Calendar.getInstance();
+        when.setTimeInMillis(at);
+        PayParser.Info i = PayParser.parse(text, when, pkg);
+        if (i == null) return false;
         String cardKey = (i.company + " " + i.card).trim();
-        if (!i.card.isEmpty() && p.getStringSet("ignored", new HashSet<>()).contains(cardKey)) return;
+        if (!i.card.isEmpty() && p.getStringSet("ignored", new HashSet<>()).contains(cardKey)) return false;
         try {
             JSONArray recent = new JSONArray(p.getString("recent", "[]"));
             String key = i.key();
-            for (int k = 0; k < recent.length(); k++) if (key.equals(recent.optString(k))) return;
+            for (int k = 0; k < recent.length(); k++) if (key.equals(recent.optString(k))) return false;
             recent.put(key);
-            while (recent.length() > 60) recent.remove(0);
+            while (recent.length() > 300) recent.remove(0);
 
             // 같은 결제가 다른 앱 알림으로 또 오면 하나로 합친다.
             // 같은 금액·날짜·종류, 5분 안, 카드 번호가 서로 다르지 않고,
             // 둘 다 정확한 시각이 있으면 시각도 같아야 한다. 짝은 한 번만 맺는다.
-            long nowMs = System.currentTimeMillis();
+            long nowMs = at;
             JSONArray rp = new JSONArray(p.getString("recentPay", "[]")), rpOut = new JSONArray();
             JSONObject mate = null;
             for (int k = 0; k < rp.length(); k++) {
@@ -79,12 +86,12 @@ public final class PayCenter {
                     if (q.optString("company").isEmpty() && !i.company.isEmpty()) { q.put("company", i.company); changed = true; }
                     if (q.optString("install").isEmpty() && !i.install.isEmpty()) { q.put("install", i.install); changed = true; }
                     if (q.optBoolean("noDate") && !i.noDate) { q.put("time", i.time); q.put("noDate", false); changed = true; }
-                    if (changed) notifyItem(ctx, q);
+                    if (changed && !quiet) notifyItem(ctx, q);
                     p.edit().putString("pending", pend0.toString()).apply();
                     break;
                 }
                 p.edit().putString("recent", recent.toString()).putString("recentPay", rpOut.toString()).apply();
-                return;
+                return false;
             }
             String newId = UUID.randomUUID().toString().substring(0, 12);
             JSONObject rr = new JSONObject();
@@ -99,13 +106,14 @@ public final class PayCenter {
             o.put("kind", i.kind); o.put("company", i.company); o.put("card", i.card);
             o.put("amount", i.amount); o.put("date", i.date); o.put("time", i.time);
             o.put("place", i.place); o.put("install", i.install); o.put("source", source);
-            o.put("at", System.currentTimeMillis());
+            o.put("at", at);
             JSONArray pend = new JSONArray(p.getString("pending", "[]"));
             pend.put(o);
             while (pend.length() > 100) pend.remove(0);
             p.edit().putString("recent", recent.toString()).putString("pending", pend.toString()).apply();
-            notifyItem(ctx, o);
-        } catch (Exception ignored) { }
+            if (!quiet) notifyItem(ctx, o);
+            return true;
+        } catch (Exception ignored) { return false; }
     }
 
     static synchronized JSONArray pending(Context ctx) {

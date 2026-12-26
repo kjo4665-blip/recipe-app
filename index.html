@@ -1080,6 +1080,7 @@ function paySettings(){
     '<div class="field"><label for="pay-store">이 폰의 기본 매장</label><select id="pay-store">'+S.stores.map(function(x){return '<option value="'+esc(x.id)+'"'+(x.id===payStore()?' selected':'')+'>'+esc(x.name)+'</option>'}).join('')+'</select></div>'+
     '<div class="field prow"><div><b>카드 문자 읽기</b><div class="sub" style="font-size:12px">'+smsSt+'</div></div>'+yn('paysms',s.smsOn)+'</div>'+
     '<div class="field prow"><div><b>앱 알림 읽기</b><div class="sub" style="font-size:12px">'+ntSt+'</div></div>'+yn('paynotif',s.notifOn)+'</div>'+
+    (s.canScan&&s.notifOn&&s.notifAccess?'<div class="field"><button class="btn sm" data-act="payscan">지난 알림 가져오기</button><div class="sub" style="font-size:12px">알림창에 아직 남아 있는 결제 알림을 읽어요. 지운 알림은 가져올 수 없어요.</div></div>':'')+
   '</div>'+
   ((s.smsOn||s.notifOn)&&!s.postNotif?'<div class="err">폰에서 이 앱의 알림이 꺼져 있어 "추가할까요?" 알림이 안 떠요. 앱 정보 › 알림에서 켜 주세요.</div><button class="btn sm" data-act="payappinfo">앱 정보 열기</button>':'')+
   (needHelp?'<div class="note"><b>허용 버튼이 회색으로 눌리지 않으면</b><br>앱 정보 › 오른쪽 위 ⋮ › <b>제한된 설정 허용</b>을 누른 뒤 다시 켜 주세요. (스토어 밖에서 설치한 앱이라 한 번 필요해요)</div><button class="btn sm" data-act="payappinfo">앱 정보 열기</button>':'')+
@@ -1959,6 +1960,7 @@ document.addEventListener('click',function(ev){
   else if(a==='payqueue')openBulk();
   else if(a==='paysms'||a==='paynotif'){var on=b.getAttribute('data-on')==='1';
     payCall(a==='paysms'?'setSms':'setNotif',{on:on}).then(function(s){S.payStatus=s;render();if(on&&a==='paysms'&&!s.smsPerm)toast('문자 권한이 허용되지 않았어요. 아래 안내를 확인해 주세요')}).catch(function(err){toast('설정을 바꾸지 못했어요')})}
+  else if(a==='payscan'){payCall('scan').then(function(r){S.payStatus=r;refreshPay();render();toast(!r.ready?'알림 읽기를 연결하는 중이에요. 잠시 뒤 다시 눌러 주세요':r.added?r.added+'건을 가져왔어요. 홈에서 확인해 주세요':'새로 가져올 알림이 없어요')}).catch(function(){toast('알림을 가져오지 못했어요')})}
   else if(a==='payappinfo'){payCall('openAppInfo').catch(function(){})}
   else if(a==='payunmute'){payCall('unmute',{card:b.getAttribute('data-card')}).then(function(s){S.payStatus=s;render();toast('이 카드를 다시 물어봐요')})}
   else if(a==='paycancel-yes'){var dc=S.dlg;S.dlg=null;if(dc.match)softDelete([dc.match.id],'취소된 결제 기록을 삭제했어요');payRemove(dc.it.id);if((S.payItems||[]).length)openPay();else render()}

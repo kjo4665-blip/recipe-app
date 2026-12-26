@@ -59,10 +59,21 @@ public class PayPlugin extends Plugin {
         for (String k : PayCenter.prefs(c).getStringSet("ignored", new HashSet<>())) ig.put(k);
         s.put("ignored", ig);
         s.put("count", PayCenter.pending(c).length());
+        s.put("canScan", true);
         return s;
     }
 
     @PluginMethod public void getStatus(PluginCall call) { call.resolve(status()); }
+
+    /** 알림창에 남아 있는 지난 결제 알림을 가져온다. */
+    @PluginMethod public void scan(PluginCall call) {
+        int added = listenerOn() ? PayNotifListener.scanActive(getContext()) : -1;
+        JSObject r = status();
+        r.put("ready", added >= 0);
+        r.put("added", Math.max(added, 0));
+        call.resolve(r);
+        if (added > 0) emitChanged();
+    }
 
     @PluginMethod public void setSms(PluginCall call) {
         boolean on = Boolean.TRUE.equals(call.getBoolean("on", false));

@@ -22,6 +22,11 @@ public final class PayParser {
 
     private static final Pattern SHINHAN = Pattern.compile(
         "신한카드\\((\\d{4})\\)(승인|취소)\\s+\\S+\\s+([\\d,]+)원\\(\\s*([^)]*?)\\s*\\)\\s*(\\d{1,2})/(\\d{1,2})\\s+(\\d{1,2}):(\\d{2})\\s*(.*?)\\s*(?:누적\\s*-?[\\d,]+원)?\\s*$");
+    // 신한 SOL페이 푸시: [신한카드(5620)승인] 김*진 - 승인금액: 147,640원( 3개월) - ...
+    private static final Pattern SH_HEAD = Pattern.compile("신한카드\\s*\\((\\d{4})\\)\\s*(승인\\s*취소|승인|취소)");
+    private static final Pattern SH_AMT = Pattern.compile("(?:승인|취소)\\s*금액\\s*[:：]?\\s*-?\\s*([\\d,]+)\\s*원(?:\\s*\\(\\s*(일시불|\\d+\\s*개월)\\s*\\))?");
+    private static final Pattern SH_DT = Pattern.compile("(\\d{1,2})\\s*[/.월-]\\s*(\\d{1,2})\\s*일?\\)?\\s+(\\d{1,2}):(\\d{2})");
+    private static final Pattern SH_PLACE = Pattern.compile("(?:가맹점\\s*명?|이용\\s*가맹점|사용처|이용처)\\s*[:：]\\s*(.+?)(?=\\s+-\\s|\\s*누적|\\s*$)");
     private static final Pattern KBPAY = Pattern.compile(
         "\\[KB Pay[^\\]]*\\]\\s*(?:신용|체크)?\\s*(\\d{4})\\s+(\\d{1,2})/(\\d{1,2})\\s+(\\d{1,2}):(\\d{2})\\s+([\\d,]+)원\\s+(.*?)\\s+(승인|취소)");
     // 우리카드(WON): [일시불.승인(6485)]11/27 17:14 33,320원 / 누적:18,970,990원 가맹점
@@ -65,6 +70,25 @@ public final class PayParser {
             i.install = ins.equals("일시불") ? "" : ins;
             i.date = date(now, m.group(5), m.group(6)); i.time = time(m.group(7), m.group(8));
             i.place = m.group(9).trim();
+            return ok(i);
+        }
+        Matcher head = SH_HEAD.matcher(t), amt = SH_AMT.matcher(t);
+        if (head.find() && amt.find()) {
+            Info i = new Info();
+            i.company = "신한"; i.card = head.group(1);
+            i.kind = head.group(2).contains("취소") ? "cancel" : "approve";
+            i.amount = num(amt.group(1));
+            String ins = amt.group(2) == null ? "" : amt.group(2).replaceAll("\\s+", "");
+            i.install = ins.equals("일시불") ? "" : ins;
+            Matcher dt = SH_DT.matcher(t);
+            if (dt.find()) { i.date = date(now, dt.group(1), dt.group(2)); i.time = time(dt.group(3), dt.group(4)); }
+            else {
+                i.date = String.format("%04d-%02d-%02d", now.get(Calendar.YEAR), now.get(Calendar.MONTH) + 1, now.get(Calendar.DAY_OF_MONTH));
+                i.time = String.format("%02d:%02d", now.get(Calendar.HOUR_OF_DAY), now.get(Calendar.MINUTE));
+                i.noDate = true;
+            }
+            Matcher pl = SH_PLACE.matcher(t);
+            if (pl.find()) i.place = pl.group(1).trim();
             return ok(i);
         }
         m = KBPAY.matcher(t);
