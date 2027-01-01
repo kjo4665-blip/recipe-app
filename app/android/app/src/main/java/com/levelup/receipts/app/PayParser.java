@@ -27,6 +27,12 @@ public final class PayParser {
     private static final Pattern SH_AMT = Pattern.compile("(?:승인|취소)\\s*금액\\s*[:：]?\\s*-?\\s*([\\d,]+)\\s*원(?:\\s*\\(\\s*(일시불|\\d+\\s*개월)\\s*\\))?");
     private static final Pattern SH_DT = Pattern.compile("(\\d{1,2})\\s*[/.월-]\\s*(\\d{1,2})\\s*일?\\)?\\s+(\\d{1,2}):(\\d{2})");
     private static final Pattern SH_PLACE = Pattern.compile("(?:가맹점\\s*명?|이용\\s*가맹점|사용처|이용처)\\s*[:：]\\s*(.+?)(?=\\s+-\\s|\\s*누적|\\s*$)");
+    // IBK 문자: IBK기업BC(8236)승인 김*오님 647,930원 일시불 01/02 00:15 가맹점
+    private static final Pattern IBK_SMS = Pattern.compile(
+        "IBK\\s*(?:기업)?\\s*(?:BC)?\\s*\\((\\d{4})\\)\\s*(승인\\s*취소|승인|취소)\\s+\\S+\\s+([\\d,]+)원\\s*(일시불|\\d+\\s*개월)?\\s+(\\d{1,2})/(\\d{1,2})\\s+(\\d{1,2}):(\\d{2})\\s*(.*?)\\s*(?:누적.*)?$");
+    // IBK 카드 앱: 카드 승인내역 알림 가맹점 647,930원 일시불 승인 카드(8236) | 2027.01.02 00:15:40
+    private static final Pattern IBK_APP = Pattern.compile(
+        "(.*?)\\s*([\\d,]+)원\\s*(일시불|\\d+\\s*개월)?\\s*(승인\\s*취소|승인|취소)\\s*카드\\s*\\((\\d{4})\\)\\s*\\|\\s*(\\d{4})\\.(\\d{1,2})\\.(\\d{1,2})\\s+(\\d{1,2}):(\\d{2})");
     private static final Pattern KBPAY = Pattern.compile(
         "\\[KB Pay[^\\]]*\\]\\s*(?:신용|체크)?\\s*(\\d{4})\\s+(\\d{1,2})/(\\d{1,2})\\s+(\\d{1,2}):(\\d{2})\\s+([\\d,]+)원\\s+(.*?)\\s+(승인|취소)");
     // 우리카드(WON): [일시불.승인(6485)]11/27 17:14 33,320원 / 누적:18,970,990원 가맹점
@@ -89,6 +95,29 @@ public final class PayParser {
             }
             Matcher pl = SH_PLACE.matcher(t);
             if (pl.find()) i.place = pl.group(1).trim();
+            return ok(i);
+        }
+        m = IBK_SMS.matcher(t);
+        if (m.find()) {
+            Info i = new Info();
+            i.company = "IBK"; i.card = m.group(1);
+            i.kind = m.group(2).contains("취소") ? "cancel" : "approve";
+            i.amount = num(m.group(3));
+            i.install = install(m.group(4));
+            i.date = date(now, m.group(5), m.group(6)); i.time = time(m.group(7), m.group(8));
+            i.place = m.group(9).trim();
+            return ok(i);
+        }
+        m = IBK_APP.matcher(t);
+        if (m.find()) {
+            Info i = new Info();
+            i.company = "IBK"; i.card = m.group(5);
+            i.kind = m.group(4).contains("취소") ? "cancel" : "approve";
+            i.amount = num(m.group(2));
+            i.install = install(m.group(3));
+            i.date = String.format("%s-%02d-%02d", m.group(6), Integer.parseInt(m.group(7)), Integer.parseInt(m.group(8)));
+            i.time = time(m.group(9), m.group(10));
+            i.place = m.group(1).replaceAll("^.*알림\\s*", "").trim();
             return ok(i);
         }
         m = KBPAY.matcher(t);
@@ -177,6 +206,11 @@ public final class PayParser {
         if (c.find()) i.card = c.group(1) != null ? c.group(1) : c.group(2);
         for (String co : COMPANIES) if (t.contains(co)) { i.company = co.equals("국민") ? "KB" : co; break; }
         return ok(i);
+    }
+
+    private static String install(String s) {
+        String v = s == null ? "" : s.replaceAll("\\s+", "");
+        return v.equals("일시불") ? "" : v;
     }
 
     private static String bank(String t, String pkg) {
